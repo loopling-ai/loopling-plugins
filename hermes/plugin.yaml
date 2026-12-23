@@ -1,0 +1,13 @@
+manifest_version: 2
+name: hermes-loopling
+version: 0.1.0
+description: "loopling video generation backend (video_gen.provider: loopling): text-to-video, image-to-video and reference images. Each generation is billed to the loopling account that owns the key."
+author: loopling
+license: MIT
+kind: backend
+requires_hermes: ">=1.1.0"
+requires_env:
+  - name: LOOPLING_API_KEY
+    description: "loopling API key"
+    url: "https://loopling.ai/developers/keys"
+    secret: true
