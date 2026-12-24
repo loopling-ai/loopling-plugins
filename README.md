@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | [Claude Code](https://claude.com/claude-code) | The [MCP server](mcp/README.md) and the [`ai-video`](skills/ai-video/SKILL.md) skill | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install loopling@loopling` | In the browser |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | The MCP server and the skill | `gemini extensions install https://github.com/loopling-ai/loopling-plugins` | In the browser |
-| [Orca](https://github.com/stablyai/orca) | The MCP server | `orca plugin install loopling-ai/loopling-plugins` | In the browser |
+| [Orca](https://github.com/stablyai/orca) | The MCP server | **Open in Orca** on [its plugin page](https://orca.dev/plugins/loopling-ai/loopling-plugins) | In the browser |
 | Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add loopling-ai/loopling-plugins` | In the browser, or API key |
 | Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install loopling-ai/loopling-plugins/hermes --enable` | API key |
