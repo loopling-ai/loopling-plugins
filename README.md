@@ -1,12 +1,18 @@
 # loopling plugins
 
-[loopling](https://loopling.ai/developers) inside other people's apps. Each folder is one plugin, made by loopling. You bring your own loopling account, and it pays for what you make.
+[loopling](https://loopling.ai/developers) inside other people's apps, made by loopling. You bring your own loopling account, and it pays for what you make.
 
-| Folder | For | What it adds | Sign-in |
+| For | What it adds | Install | Sign-in |
 | --- | --- | --- | --- |
-| [`hermes`](hermes) | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | A video backend for its `video_generate` tool | API key |
-| [`ohmygame`](ohmygame) | [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) | Video models for `omg gen video` | API key |
-| [`mcp`](mcp) | Any app that takes a remote MCP server | Video clips and finished films, by asking for them | Your loopling account, in the browser |
+| [Claude Code](https://claude.com/claude-code) | The [MCP server](mcp/README.md) and the [`ai-video`](skills/ai-video/SKILL.md) skill | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install loopling@loopling` | In the browser |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | The MCP server and the skill | `gemini extensions install https://github.com/loopling-ai/loopling-plugins` | In the browser |
+| [Orca](https://github.com/stablyai/orca) | The MCP server | `orca plugin install loopling-ai/loopling-plugins` | In the browser |
+| Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add loopling-ai/loopling-plugins` | In the browser, or API key |
+| Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install hermes-loopling --enable` | API key |
+| [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) | [Video models](ohmygame/README.md) for `omg gen video` | `omg plugin add loopling-ai/loopling` | API key |
+
+What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 
 - **Keys:** https://loopling.ai/developers/keys. You can create one after your first top-up.
 - **Models and prices:** https://loopling.ai/developers/pricing, or as JSON at https://loopling.ai/v1/models.
@@ -20,4 +26,4 @@ Open an issue here, with the plugin's name, the message you saw and the generati
 
 ## License
 
-MIT, except `ohmygame`, which is Apache-2.0. Each folder holds its own license file. A coding agent helped to write and test the code.
+MIT, except `ohmygame`, which is Apache-2.0. A coding agent helped to write and test the code.

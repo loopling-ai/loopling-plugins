@@ -1,0 +1,14 @@
+{
+  "name": "loopling",
+  "version": "1.0.0",
+  "description": "AI video clips from text or a picture, and finished films, on your own loopling account. Adds loopling's MCP server and the ai-video skill.",
+  "author": {
+    "name": "loopling",
+    "url": "https://loopling.ai"
+  },
+  "homepage": "https://loopling.ai/developers",
+  "privacyPolicyUrl": "https://loopling.ai/legal/privacy",
+  "repository": "https://github.com/loopling-ai/loopling-plugins",
+  "license": "MIT",
+  "keywords": ["ai-video", "text-to-video", "image-to-video", "video-generation", "mcp"]
+}

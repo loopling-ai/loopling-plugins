@@ -1,0 +1,16 @@
+{
+  "name": "loopling",
+  "description": "Video clips and films on your own loopling account.",
+  "owner": {
+    "name": "loopling",
+    "url": "https://loopling.ai"
+  },
+  "plugins": [
+    {
+      "name": "loopling",
+      "source": "./",
+      "description": "AI video clips from text or a picture, and finished films, on your own loopling account.",
+      "category": "media"
+    }
+  ]
+}

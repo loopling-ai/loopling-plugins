@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "loopling",
+  "name": "loopling",
+  "version": "1.0.0",
+  "description": "AI video clips from text or a picture, and finished films, on your own loopling account. Adds loopling's MCP server.",
+  "author": {
+    "name": "loopling",
+    "url": "https://loopling.ai"
+  },
+  "repository": "https://github.com/loopling-ai/loopling-plugins",
+  "homepage": "https://loopling.ai/developers",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "The loopling mark and name, white on black"
+  },
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "execution": "declarative",
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "loopling",
+        "url": "https://loopling.ai/mcp"
+      }
+    ]
+  }
+}

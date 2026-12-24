@@ -27,7 +27,7 @@ In Claude Code:
 claude mcp add --transport http loopling https://loopling.ai/mcp
 ```
 
-It is also in the [official MCP registry](https://registry.modelcontextprotocol.io) as `io.github.loopling-ai/loopling`.
+It is also in the [official MCP registry](https://registry.modelcontextprotocol.io) as `ai.loopling/ai-video-generator`.
 
 ## Tools
 

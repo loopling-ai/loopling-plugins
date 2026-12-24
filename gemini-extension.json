@@ -1,0 +1,11 @@
+{
+  "name": "loopling",
+  "version": "1.0.0",
+  "description": "AI video clips from text or a picture, and finished films, on your own loopling account.",
+  "mcpServers": {
+    "loopling": {
+      "type": "http",
+      "url": "https://loopling.ai/mcp"
+    }
+  }
+}
