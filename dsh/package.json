@@ -1,0 +1,55 @@
+{
+  "name": "dsh-plugin-loopling",
+  "version": "0.1.0",
+  "description": "Video clips from words and pictures in DeepSeek Harness, made by loopling's API on your own account: you say yes to each price, and the clips are saved in the workspace.",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "loopling", "video"],
+  "homepage": "https://github.com/loopling-ai/loopling-plugins/tree/main/dsh",
+  "bugs": "https://github.com/loopling-ai/loopling-plugins/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loopling-ai/loopling-plugins.git",
+    "directory": "dsh"
+  },
+  "license": "MIT",
+  "author": "loopling",
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "locale", "cordis.patch.yml", "icon.png", "README.zh.md", "screenshots"],
+  "icon": "./icon.png",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-credentials": ">=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0",
+    "@deepseek-ai/schemastery": ">=3.18.5 <4.0.0 || >=3.20.2-alpha.1 <3.20.3-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-credentials": { "optional": true },
+    "@deepseek-ai/dsh-home-paths": { "optional": true },
+    "@deepseek-ai/dsh-tools": { "optional": true },
+    "@deepseek-ai/schemastery": { "optional": true }
+  }
+}

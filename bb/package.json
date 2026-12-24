@@ -1,0 +1,53 @@
+{
+  "name": "bb-plugin-loopling",
+  "version": "0.1.0",
+  "description": "Make short video clips in a thread with loopling's API, on your own account and only after your yes to the price.",
+  "type": "module",
+  "license": "MIT",
+  "author": "loopling (https://loopling.ai)",
+  "homepage": "https://github.com/loopling-ai/loopling-plugins/tree/main/bb#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loopling-ai/loopling-plugins.git",
+    "directory": "bb"
+  },
+  "bugs": {
+    "url": "https://github.com/loopling-ai/loopling-plugins/issues"
+  },
+  "keywords": [
+    "bb-plugin",
+    "video",
+    "video-generation",
+    "text-to-video",
+    "image-to-video",
+    "loopling"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255"
+  },
+  "engines": {
+    "bb": ">=0.52.0",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "loopling",
+    "description": "Make short video clips in a thread with loopling's API, on your own account and only after your yes to the price.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.js",
+    "app": "./app.jsx"
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "screenshots": [
+      "./screenshots/question.png",
+      "./screenshots/making.png",
+      "./screenshots/saved.png",
+      "./screenshots/settings.png"
+    ]
+  }
+}

@@ -13,6 +13,8 @@
 | [InvokeAI](https://github.com/invoke-ai/InvokeAI) | [A video node](invokeai/README.md) for its workflow editor | Paste `https://github.com/loopling-ai/loopling-plugins` as the Git URL in the Nodes manager | API key |
 | [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) | [Video models](ohmygame/README.md) for `omg gen video` | `omg plugin add loopling-ai/loopling` | API key |
 | [New API](https://github.com/QuantumNous/new-api) | [Video models](new-api/README.md) for a gateway, as a task plugin | [Add its source](new-api/README.md#install) under Plugins → Marketplace | API key |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | [Three video-clip tools](dsh/README.md) for its agent: make a clip after your yes to its price, get a clip, list the models | `dsh plugin --profile web add github:loopling-ai/loopling-plugins#path:/dsh` | API key |
+| [bb](https://github.com/get-bb/bb) | [Three video-clip tools](bb/README.md) for its agents: make a clip after your yes to its price, get a clip, list the models | `bb plugin install git:https://github.com/loopling-ai/loopling-plugins.git@main --subdirectory bb` | API key |
 
 What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 
