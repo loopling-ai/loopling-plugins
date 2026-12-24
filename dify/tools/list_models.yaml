@@ -1,0 +1,18 @@
+identity:
+  name: list_models
+  author: loopling-ai
+  label:
+    en_US: List video models
+    zh_Hans: 列出视频模型
+description:
+  human:
+    en_US: Lists loopling's video models with each one's price per second at every resolution, read live, and what each takes (lengths, aspect ratios, a first frame, how many reference pictures, sound). It costs nothing.
+    zh_Hans: 实时列出 loopling 的视频模型，以及每个模型在各分辨率下的每秒价格和支持的内容：时长、画面比例、首帧、参考图片数量、声音。不收费。
+  llm: >-
+    List loopling's video models with their price in US dollars per second at each resolution and what
+    each takes (lengths, aspect ratios, first frame, reference pictures, sound). Free; use it to answer
+    questions about models and prices. Choosing the model is the app builder's setting, not yours.
+parameters: []
+extra:
+  python:
+    source: tools/list_models.py

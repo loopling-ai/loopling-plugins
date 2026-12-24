@@ -1,0 +1,71 @@
+identity:
+  name: get_clip
+  author: loopling-ai
+  label:
+    en_US: Get a video clip
+    zh_Hans: 获取视频片段
+description:
+  human:
+    en_US: Gets a clip by its id, the one "Make a video clip" answered with while the clip was still being made. It waits for the clip if you let it, and returns it as a video file. Reading a clip costs nothing.
+    zh_Hans: 按 id 获取片段，也就是“生成视频片段”在片段仍在生成时返回的那个 id。可以设定等待时间，做好后以视频文件返回。读取片段不收费。
+  llm: >-
+    Get a video clip that "Make a video clip" started, by its generation_id (it starts with vgen_).
+    Use it when the make tool answered that the clip is still being made. It costs nothing and never
+    starts a new clip. When its answer says not to ask again in this run, give the user the id.
+parameters:
+  - name: generation_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Generation id
+      zh_Hans: 片段 id
+    human_description:
+      en_US: The clip's id from "Make a video clip" (its generation_id output). It starts with vgen_.
+      zh_Hans: “生成视频片段”返回的片段 id（generation_id 输出），以 vgen_ 开头。
+    llm_description: The generation_id the make tool answered with. It starts with vgen_.
+  - name: wait
+    type: select
+    required: false
+    default: "240"
+    form: form
+    label:
+      en_US: Wait for the clip
+      zh_Hans: 等待片段
+    human_description:
+      en_US: How long to wait if the clip is still being made. If it is not ready by then, the tool answers "still being made" again. In an Agent node it waits 4 minutes at most.
+      zh_Hans: 片段仍在生成时最多等待多久。到时还没做好，工具会再次返回“仍在生成”。在 Agent 节点里最多等待 4 分钟。
+    options:
+      - value: "240"
+        label:
+          en_US: Up to 4 minutes
+          zh_Hans: 最多 4 分钟
+      - value: "480"
+        label:
+          en_US: Up to 8 minutes (self-hosted Dify)
+          zh_Hans: 最多 8 分钟（自托管 Dify）
+      - value: "0"
+        label:
+          en_US: "Don't wait: answer with its state now"
+          zh_Hans: 不等待：返回当前状态
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      description: The clip's signed link, valid for 7 days. Empty until the clip is made.
+    generation_id:
+      type: string
+      description: loopling's id for the clip (vgen_…).
+    status:
+      type: string
+      description: queued, running or succeeded.
+    seconds:
+      type: number
+      description: The clip's length in seconds (the length asked for, until it is made).
+    usd_charged:
+      type: number
+      description: What the clip cost in US dollars; 0 until it is made.
+extra:
+  python:
+    source: tools/get_clip.py

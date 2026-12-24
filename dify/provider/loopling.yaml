@@ -1,0 +1,33 @@
+identity:
+  author: loopling-ai
+  name: loopling
+  label:
+    en_US: loopling
+    zh_Hans: loopling
+  description:
+    en_US: AI video clips in workflows, chatflows and agents, on your own loopling API key.
+    zh_Hans: 用你自己的 loopling API 密钥，在工作流、Chatflow 和智能体中生成 AI 视频片段。
+  icon: icon.png
+  tags:
+    - videos
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+      zh_Hans: API 密钥
+    placeholder:
+      en_US: lpl_…
+      zh_Hans: lpl_…
+    help:
+      en_US: Press Get API key on loopling's developer page. A key can be made after your first top-up.
+      zh_Hans: 在 loopling 的开发者页面点“获取 API 密钥”。首次充值后即可创建密钥。
+    url: https://loopling.ai/developers?src=dify
+tools:
+  - tools/make_clip.yaml
+  - tools/get_clip.yaml
+  - tools/list_models.yaml
+extra:
+  python:
+    source: provider/loopling.py

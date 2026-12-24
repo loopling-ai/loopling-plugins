@@ -1,0 +1,20 @@
+# Kept out of the .difypkg: only what the plugin needs at runtime goes in.
+tests/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+*.log
+*.difypkg
+dist/
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
