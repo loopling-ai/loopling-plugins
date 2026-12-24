@@ -25,11 +25,11 @@ The plugin has no Python dependencies of its own.
 ## Install
 
 ```sh
-hermes plugins install hermes-loopling --enable
+hermes plugins install loopling-ai/loopling-plugins/hermes --enable
 hermes config set video_gen.provider loopling
 ```
 
-`hermes-loopling` is its name in the Hermes catalog. From this repository, install it with `hermes plugins install loopling-ai/loopling-plugins/hermes --enable`.
+Hermes says that the source is not from its own catalog: the plugin is not listed there yet.
 
 Hermes asks for `LOOPLING_API_KEY` during the install and keeps it with its other secrets. `hermes tools` offers the same choices under Video Generation. Restart Hermes after installing.
 
