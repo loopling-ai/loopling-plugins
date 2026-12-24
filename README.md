@@ -7,7 +7,7 @@
 | [Claude Code](https://claude.com/claude-code) | The [MCP server](mcp/README.md) and the [`ai-video`](skills/ai-video/SKILL.md) skill | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install loopling@loopling` | In the browser |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | The MCP server and the skill | `gemini extensions install https://github.com/loopling-ai/loopling-plugins` | In the browser |
 | [Orca](https://github.com/stablyai/orca) | The MCP server | **Open in Orca** on [its plugin page](https://orca.dev/plugins/loopling-ai/loopling-plugins) | In the browser |
-| Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add loopling-ai/loopling-plugins` | In the browser, or API key |
+| Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add loopling-ai/loopling-plugins --skill ai-video` | In the browser, or API key |
 | Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install loopling-ai/loopling-plugins/hermes --enable` | API key |
 | [InvokeAI](https://github.com/invoke-ai/InvokeAI) | [A video node](invokeai/README.md) for its workflow editor | Paste `https://github.com/loopling-ai/loopling-plugins` as the Git URL in the Nodes manager | API key |
@@ -17,6 +17,18 @@
 | [bb](https://github.com/get-bb/bb) | [Three video-clip tools](bb/README.md) for its agents: make a clip after your yes to its price, get a clip, list the models | `bb plugin install git:https://github.com/loopling-ai/loopling-plugins.git@main --subdirectory bb` | API key |
 
 What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
+
+## Without an account: web-video
+
+[`web-video`](web-video/README.md) finds the videos of a website in its source, says which do not play on phones, which are slow and why, and puts the code and the files right. It runs on your computer, offline.
+
+| For | Install |
+| --- | --- |
+| [Copilot CLI](https://github.com/github/copilot-cli) | `copilot plugin marketplace add loopling-ai/loopling-plugins && copilot plugin install web-video@loopling` |
+| [Claude Code](https://claude.com/claude-code) | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install web-video@loopling` |
+| Any agent that takes [skills](https://agentskills.io) | `npx skills add loopling-ai/loopling-plugins --skill web-video` |
+
+## Your account
 
 - **Keys:** https://loopling.ai/developers/keys. You can create one after your first top-up.
 - **Models and prices:** https://loopling.ai/developers/pricing, or as JSON at https://loopling.ai/v1/models.

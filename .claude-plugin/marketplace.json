@@ -11,6 +11,12 @@
       "source": "./",
       "description": "AI video clips from text or a picture, and finished films, on your own loopling account.",
       "category": "media"
+    },
+    {
+      "name": "web-video",
+      "source": "./web-video",
+      "description": "Finds and repairs the videos of a website from its source: what does not play on phones, what is slow and why. Works offline, without an account.",
+      "category": "development"
     }
   ]
 }
