@@ -10,6 +10,7 @@
 | Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add loopling-ai/loopling-plugins` | In the browser, or API key |
 | Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install hermes-loopling --enable` | API key |
+| [InvokeAI](https://github.com/invoke-ai/InvokeAI) | [A video node](invokeai/README.md) for its workflow editor | Paste `https://github.com/loopling-ai/loopling-plugins` as the Git URL in the Nodes manager | API key |
 | [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) | [Video models](ohmygame/README.md) for `omg gen video` | `omg plugin add loopling-ai/loopling` | API key |
 | [New API](https://github.com/QuantumNous/new-api) | [Video models](new-api/README.md) for a gateway, as a task plugin | [Add its source](new-api/README.md#install) under Plugins → Marketplace | API key |
 

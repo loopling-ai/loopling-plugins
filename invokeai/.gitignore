@@ -1,0 +1,4 @@
+# The API key, and the clips the node asked for.
+api_key.txt
+clips.json
+clips.new
