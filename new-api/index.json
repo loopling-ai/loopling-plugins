@@ -1,0 +1,817 @@
+{
+  "indexVersion": 1,
+  "name": "loopling",
+  "plugins": [
+    {
+      "key": "samuelxiong630_loopling",
+      "name": "loopling",
+      "iconFile": {
+        "path": "plugins/tasks/samuelxiong630_loopling/icon.svg",
+        "sha256": "685dcd9b0c1136e72c1a973cf1ee3a055426c3479effca58780c4ce54ab88e05"
+      },
+      "website": "https://loopling.ai/developers?src=new-api",
+      "description": {
+        "en": "loopling video generation from text, frames or references, on fourteen models",
+        "zh": "loopling 视频生成：文生视频、首尾帧、参考生视频，共十四个模型"
+      },
+      "routes": [],
+      "protocols": [
+        {
+          "name": "openai_responses",
+          "supports": [
+            "stream",
+            "sync",
+            "background"
+          ]
+        },
+        {
+          "name": "openai_video"
+        }
+      ],
+      "usageSchema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "2k",
+            "4k"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          }
+        },
+        "video_input": {
+          "enum": [
+            "none",
+            "video"
+          ],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      },
+      "usageExamples": [
+        {
+          "label": "720p · 5s",
+          "facts": {
+            "seconds": 5,
+            "resolution": "720p",
+            "video_input": "none"
+          }
+        },
+        {
+          "label": "1080p · 5s",
+          "facts": {
+            "seconds": 5,
+            "resolution": "1080p",
+            "video_input": "none"
+          }
+        }
+      ],
+      "usageProfiles": [
+        {
+          "models": [
+            "seedance-2.6"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p",
+                "video_input": "video"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "4k · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "4k",
+                "video_input": "none"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "seedance-2.6-flash"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480p",
+                "720p",
+                "1080p"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "480p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "480p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p",
+                "video_input": "video"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p",
+                "video_input": "none"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "seedance-2.5",
+            "seedance-2.0"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480p",
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "480p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "480p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p",
+                "video_input": "video"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "4k · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "4k",
+                "video_input": "none"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "seedance-2.5-flash",
+            "seedance-2.0-mini",
+            "seedance-2.0-fast"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "480p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "480p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p",
+                "video_input": "video"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "kling-4.0"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "720p",
+                "1080p"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p",
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p",
+                "video_input": "video"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p",
+                "video_input": "none"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "magi-2"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "1080p · 5s with a reference video",
+              "facts": {
+                "seconds": 5,
+                "video_input": "video"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "happywan"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480P",
+                "720P",
+                "1080P"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "480P · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "480P"
+              }
+            },
+            {
+              "label": "720P · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720P"
+              }
+            },
+            {
+              "label": "720P · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720P"
+              }
+            },
+            {
+              "label": "1080P · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080P"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "pixverse-v7"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480p",
+                "720p",
+                "1080p",
+                "2k"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p"
+              }
+            },
+            {
+              "label": "2k · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "2k"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "kling-4.5"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "480p",
+                "1080p"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "480p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "480p"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "omni-1.2-flash"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p"
+              }
+            },
+            {
+              "label": "4k · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "4k"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "muse-video-2"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5
+              }
+            }
+          ]
+        }
+      ],
+      "models": [
+        "seedance-2.6",
+        "seedance-2.6-flash",
+        "seedance-2.5",
+        "seedance-2.5-flash",
+        "happywan",
+        "magi-2",
+        "kling-4.5",
+        "kling-4.0",
+        "pixverse-v7",
+        "omni-1.2-flash",
+        "muse-video-2",
+        "seedance-2.0-mini",
+        "seedance-2.0",
+        "seedance-2.0-fast"
+      ],
+      "task": true,
+      "provider": false,
+      "transform": false,
+      "latest": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "path": "plugins/tasks/samuelxiong630_loopling/1.0.0/plugin.js",
+          "sha256": "29a241b41641f72df30bf537e4db6f6e62e69af59f14b1c5ab4cff4bb6c740c3",
+          "minApiVersion": 1,
+          "kind": "task",
+          "baseUrl": "https://loopling.ai",
+          "readme": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.0.0/README.md",
+            "sha256": "5cfc0dc66b11cae64fa67edce7ccf542339ef75d3bb1c8f72c28b4f44cb83698",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.0.0/README.zh-CN.md",
+                "sha256": "94767d3d9c7ee26faee04c17d1afc1ae9440404fdaa2e1f2800c55f496dbdad6"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.0.0/CHANGELOG.md",
+            "sha256": "0bb807a12f7e9cad1f3023487dc8347453779a3f3d5c5ed56395e77628560e7c",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.0.0/CHANGELOG.zh-CN.md",
+                "sha256": "7d9da26b5d375277babdbba4c7c974292824475f479bad4054e1e323a760030b"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
