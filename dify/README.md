@@ -2,6 +2,8 @@
 
 Make AI video clips in Dify workflows, chatflows and agents, paid from your own loopling balance.
 
+This guide in other languages: [Simplified Chinese](https://github.com/loopling-ai/loopling-plugins/blob/main/dify/readme/README_zh_Hans.md) · [Japanese](https://github.com/loopling-ai/loopling-plugins/blob/main/dify/readme/README_ja_JP.md) · [Português (Brasil): geração de vídeo com IA](https://github.com/loopling-ai/loopling-plugins/blob/main/dify/readme/README_pt_BR.md)
+
 loopling (https://loopling.ai) is a video API: one key and one balance for several video models, each priced per second of video.
 
 The video models on 24 December 2026, with the longest clip each one makes and how many reference pictures it takes. **List video models** shows the current list with prices; https://loopling.ai/developers/pricing shows the prices without a key.

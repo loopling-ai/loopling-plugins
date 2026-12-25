@@ -4,9 +4,13 @@ identity:
   label:
     en_US: loopling
     zh_Hans: loopling
+    ja_JP: loopling
+    pt_BR: loopling
   description:
     en_US: AI video clips in workflows, chatflows and agents, on your own loopling API key.
     zh_Hans: 用你自己的 loopling API 密钥，在工作流、Chatflow 和智能体中生成 AI 视频片段。
+    ja_JP: 自分の loopling APIキーで、ワークフロー、チャットフロー、エージェントから AI動画クリップを生成できます。
+    pt_BR: Clipes de vídeo com IA em fluxos de trabalho, fluxos de bate-papo e agentes, com a sua própria chave de API da loopling.
   icon: icon.png
   tags:
     - videos
@@ -17,12 +21,18 @@ credentials_for_provider:
     label:
       en_US: API key
       zh_Hans: API 密钥
+      ja_JP: APIキー
+      pt_BR: Chave de API
     placeholder:
       en_US: lpl_…
       zh_Hans: lpl_…
+      ja_JP: lpl_…
+      pt_BR: lpl_…
     help:
       en_US: Press Get API key on loopling's developer page. A key can be made after your first top-up.
       zh_Hans: 在 loopling 的开发者页面点“获取 API 密钥”。首次充值后即可创建密钥。
+      ja_JP: loopling の開発者ページ（英語）で「Get API key」を押してください。キーは、最初のチャージ後に作成できます。
+      pt_BR: Na página para desenvolvedores da loopling (em inglês), clique em Get API key. Você pode criar uma chave depois da primeira recarga.
     url: https://loopling.ai/developers?src=dify
 tools:
   - tools/make_clip.yaml

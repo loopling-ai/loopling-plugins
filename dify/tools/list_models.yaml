@@ -4,10 +4,14 @@ identity:
   label:
     en_US: List video models
     zh_Hans: 列出视频模型
+    ja_JP: 動画モデルを一覧表示
+    pt_BR: Listar modelos de vídeo
 description:
   human:
     en_US: Lists loopling's video models with each one's price per second at every resolution, read live, and what each takes (lengths, aspect ratios, a first frame, how many reference pictures, sound). It costs nothing.
     zh_Hans: 实时列出 loopling 的视频模型，以及每个模型在各分辨率下的每秒价格和支持的内容：时长、画面比例、首帧、参考图片数量、声音。不收费。
+    ja_JP: loopling の動画モデルを一覧にします。解像度ごとの1秒あたりの料金と、各モデルの対応内容（長さ、アスペクト比、開始フレーム、参照画像の枚数、音声）を、常に最新の情報で返します。料金はかかりません。
+    pt_BR: Lista os modelos de vídeo da loopling, com o preço por segundo de cada um em cada resolução, consultado em tempo real, e o que cada um aceita (durações, proporções, quadro inicial, quantidade de imagens de referência, som). Não custa nada.
   llm: >-
     List loopling's video models with their price in US dollars per second at each resolution and what
     each takes (lengths, aspect ratios, first frame, reference pictures, sound). Free; use it to answer

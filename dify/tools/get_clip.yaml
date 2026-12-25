@@ -4,10 +4,14 @@ identity:
   label:
     en_US: Get a video clip
     zh_Hans: 获取视频片段
+    ja_JP: 動画クリップを取得
+    pt_BR: Obter clipe de vídeo
 description:
   human:
     en_US: Gets a clip by its id, the one "Make a video clip" answered with while the clip was still being made. It waits for the clip if you let it, and returns it as a video file. Reading a clip costs nothing.
     zh_Hans: 按 id 获取片段，也就是“生成视频片段”在片段仍在生成时返回的那个 id。可以设定等待时间，做好后以视频文件返回。读取片段不收费。
+    ja_JP: IDを指定してクリップを取得します。IDは、クリップがまだ生成中のときに「動画クリップを生成」が返したものです。設定に応じてクリップの完成を待ち、動画ファイルで返します。クリップの取得に料金はかかりません。
+    pt_BR: Obtém um clipe pelo ID que "Gerar clipe de vídeo" retornou enquanto ele ainda estava sendo gerado. Se você quiser, espera o clipe ficar pronto; depois o retorna como arquivo de vídeo. Consultar um clipe não custa nada.
   llm: >-
     Get a video clip that "Make a video clip" started, by its generation_id (it starts with vgen_).
     Use it when the make tool answered that the clip is still being made. It costs nothing and never
@@ -20,9 +24,13 @@ parameters:
     label:
       en_US: Generation id
       zh_Hans: 片段 id
+      ja_JP: クリップID
+      pt_BR: ID do clipe
     human_description:
       en_US: The clip's id from "Make a video clip" (its generation_id output). It starts with vgen_.
       zh_Hans: “生成视频片段”返回的片段 id（generation_id 输出），以 vgen_ 开头。
+      ja_JP: 「動画クリップを生成」が返したクリップのID（出力の generation_id）です。vgen_ で始まります。
+      pt_BR: O ID do clipe que "Gerar clipe de vídeo" retornou (a saída generation_id). Começa com vgen_.
     llm_description: The generation_id the make tool answered with. It starts with vgen_.
   - name: wait
     type: select
@@ -32,22 +40,32 @@ parameters:
     label:
       en_US: Wait for the clip
       zh_Hans: 等待片段
+      ja_JP: クリップの完成を待つ
+      pt_BR: Esperar pelo clipe
     human_description:
       en_US: How long to wait if the clip is still being made. If it is not ready by then, the tool answers "still being made" again. In an Agent node it waits 4 minutes at most.
       zh_Hans: 片段仍在生成时最多等待多久。到时还没做好，工具会再次返回“仍在生成”。在 Agent 节点里最多等待 4 分钟。
+      ja_JP: クリップがまだ生成中の場合に、完成を待つ時間です。その時間内に完成しなければ、ツールはまだ生成中である旨をもう一度返します。Agent ノードで待つのは最大4分です。
+      pt_BR: Quanto tempo esperar se o clipe ainda estiver sendo gerado. Se ele não ficar pronto até lá, a ferramenta avisa de novo que o clipe ainda está sendo gerado. Em um nó Agent, a espera é de no máximo 4 minutos.
     options:
       - value: "240"
         label:
           en_US: Up to 4 minutes
           zh_Hans: 最多 4 分钟
+          ja_JP: 最大4分
+          pt_BR: Até 4 minutos
       - value: "480"
         label:
           en_US: Up to 8 minutes (self-hosted Dify)
           zh_Hans: 最多 8 分钟（自托管 Dify）
+          ja_JP: 最大8分（セルフホストの Dify）
+          pt_BR: Até 8 minutos (Dify auto-hospedado)
       - value: "0"
         label:
           en_US: "Don't wait: answer with its state now"
           zh_Hans: 不等待：返回当前状态
+          ja_JP: 待たない（現在の状態を返す）
+          pt_BR: "Não esperar: responder com o estado atual"
 output_schema:
   type: object
   properties:

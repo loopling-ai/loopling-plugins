@@ -1,13 +1,17 @@
-version: 0.0.1
+version: 0.0.2
 type: plugin
 author: loopling-ai
 name: loopling
 label:
   en_US: loopling
   zh_Hans: loopling
+  ja_JP: loopling
+  pt_BR: loopling
 description:
-  en_US: Make AI video clips with Seedance 2.6, Kling 4.5, HappyWan, MAGI-2, PixVerse V7, Gemini Omni and Muse Video, from a prompt, a first frame or reference pictures, on one loopling API key. The clip comes back as a video file.
-  zh_Hans: 用 Seedance 2.6、可灵 Kling 4.5、HappyWan、MAGI-2、PixVerse V7、Gemini Omni 和 Muse Video 生成 AI 视频片段：根据提示词、首帧或参考图片，只需一个 loopling API 密钥。片段以视频文件返回。
+  en_US: "AI video generation with Seedance 2.6, Kling 4.5, HappyWan, MAGI-2, PixVerse V7, Gemini Omni and Muse Video: text to video, image to video and reference to video, on one loopling API key. The clip comes back as a video file."
+  zh_Hans: AI 视频生成：用 Seedance 2.6、可灵 Kling 4.5、HappyWan、MAGI-2、PixVerse V7、Gemini Omni 和 Muse Video 做文生视频、图生视频和参考图生视频，只需一个 loopling API 密钥。片段以视频文件返回。
+  ja_JP: AI動画生成（テキストから動画、画像から動画、参照画像から動画）を、loopling の APIキー1つで利用できます。対応モデルは Seedance 2.6、Kling 4.5、HappyWan、MAGI-2、PixVerse V7、Gemini Omni、Muse Video で、クリップは動画ファイルで返ります。
+  pt_BR: "Geração de vídeo com IA: texto para vídeo, imagem para vídeo e imagens de referência para vídeo com Seedance 2.6, Kling 4.5, HappyWan, MAGI-2, PixVerse V7, Gemini Omni e Muse Video, usando uma única chave de API da loopling. Você recebe o clipe como arquivo de vídeo."
 icon: icon.png
 created_at: 2026-12-24T00:00:00Z
 resource:
@@ -17,7 +21,7 @@ plugins:
   tools:
     - provider/loopling.yaml
 meta:
-  version: 0.0.1
+  version: 0.0.2
   arch:
     - amd64
     - arm64

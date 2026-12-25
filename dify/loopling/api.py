@@ -18,7 +18,7 @@ import httpx
 
 BASE_URL = "https://loopling.ai/v1"  # The only address the key is sent to. Not a setting.
 
-PLUGIN_VERSION = "0.0.1"
+PLUGIN_VERSION = "0.0.2"
 USER_AGENT = f"loopling-dify/{PLUGIN_VERSION}"
 # Tells loopling which integration sent a clip. It says nothing about the person.
 METADATA = {"client": "dify"}

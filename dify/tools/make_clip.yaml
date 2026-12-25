@@ -4,10 +4,14 @@ identity:
   label:
     en_US: Make a video clip
     zh_Hans: 生成视频片段
+    ja_JP: 動画クリップを生成
+    pt_BR: Gerar clipe de vídeo
 description:
   human:
-    en_US: Makes one AI video clip from a prompt, with a first frame or reference pictures if you give them. It is paid from your loopling balance (the model's price per second times the length), waits for the clip and returns it as a video file.
-    zh_Hans: 根据提示词生成一段 AI 视频片段，也可以加一张首帧或几张参考图片。费用从你的 loopling 余额中支付（模型的每秒价格乘以时长）。工具会等待片段完成，并以视频文件返回。
+    en_US: "Text to video, image to video or reference to video: makes one AI video clip from a prompt, with a first frame or reference pictures if you give them. It is paid from your loopling balance (the model's price per second times the length), waits for the clip and returns it as a video file."
+    zh_Hans: 文生视频、图生视频、参考图生视频：根据提示词生成一段 AI 视频片段，也可以加一张首帧或几张参考图片。费用从你的 loopling 余额中支付（模型的每秒价格乘以时长）。工具会等待片段完成，并以视频文件返回。
+    ja_JP: テキストから動画、画像から動画、参照画像から動画の生成に対応しています。プロンプトから AI動画クリップを1本生成します。開始フレームまたは参照画像を付けることもできます。料金（モデルの1秒あたりの料金 × 長さ）は loopling の残高から支払われます。クリップの完成を待ち、動画ファイルで返します。
+    pt_BR: "Texto para vídeo, imagem para vídeo ou imagens de referência para vídeo: gera um clipe de vídeo com IA a partir de um prompt, com um quadro inicial ou imagens de referência, se você quiser. O clipe é pago com o seu saldo na loopling (o preço por segundo do modelo vezes a duração). A ferramenta espera o clipe ficar pronto e o retorna como arquivo de vídeo."
   llm: >-
     Make one short AI video clip from a text prompt and, when the user gave one, a picture the clip
     opens on (first frame) or pictures that set its subject and style (reference pictures). Each call
@@ -27,9 +31,13 @@ parameters:
     label:
       en_US: Prompt
       zh_Hans: 提示词
+      ja_JP: プロンプト
+      pt_BR: Prompt
     human_description:
       en_US: What happens in the clip, in plain words, such as the subject, the action, the place, the camera and the light.
       zh_Hans: 片段里发生什么，用平常的话写，比如主体、动作、场景、镜头和光线。
+      ja_JP: クリップの内容を普段の言葉で書いてください（被写体、動き、場所、カメラワーク、光など）。
+      pt_BR: "Descreva em palavras simples o que acontece no clipe: quem ou o que aparece, a ação, o lugar, a câmera e a luz."
     llm_description: What the clip shows, in plain words, such as the subject, action, setting, camera movement, light and mood. One shot of a few seconds.
   - name: first_frame
     type: file
@@ -38,9 +46,13 @@ parameters:
     label:
       en_US: First frame
       zh_Hans: 首帧
+      ja_JP: 開始フレーム
+      pt_BR: Quadro inicial
     human_description:
       en_US: A picture the clip opens on. JPEG, PNG, WebP, GIF or HEIC, up to 20 MB, 300 to 6,000 px a side. Use a first frame or reference pictures, not both.
       zh_Hans: 片段开场的那张图片。JPEG、PNG、WebP、GIF 或 HEIC，最大 20 MB，每边 300 到 6000 像素。首帧和参考图片二选一。
+      ja_JP: クリップの最初に映る画像です。形式は JPEG、PNG、WebP、GIF、HEIC、サイズは 20 MB まで、各辺は 300 px 以上 6000 px 以下です。開始フレームと参照画像は、どちらか一方だけを使えます。
+      pt_BR: A imagem com que o clipe começa. JPEG, PNG, WebP, GIF ou HEIC, até 20 MB, de 300 a 6000 px por lado. Use um quadro inicial ou imagens de referência, mas não os dois.
     llm_description: A picture file the clip opens on. Leave it empty unless the user gave a picture to start from.
   - name: first_frame_url
     type: string
@@ -49,9 +61,13 @@ parameters:
     label:
       en_US: First frame link
       zh_Hans: 首帧链接
+      ja_JP: 開始フレームのリンク
+      pt_BR: Link do quadro inicial
     human_description:
       en_US: Or a public https link to that picture. loopling reads it when the clip is sent.
       zh_Hans: 或者填写这张图片的公开 https 链接，loopling 会在提交片段时读取它。
+      ja_JP: または、公開されている画像の https リンクを入力します。画像は、リクエストの送信時に loopling が読み込みます。
+      pt_BR: Ou um link https público para essa imagem. A loopling lê a imagem quando o pedido é enviado.
     llm_description: A public https link to a picture the clip opens on. Only a link the user gave, never one you made up.
   - name: reference_pictures
     type: files
@@ -60,9 +76,13 @@ parameters:
     label:
       en_US: Reference pictures
       zh_Hans: 参考图片
+      ja_JP: 参照画像
+      pt_BR: Imagens de referência
     human_description:
       en_US: Pictures that set the subject and the style, such as a character, a product or a place. The same formats as the first frame. How many the model takes is checked before anything is sent.
       zh_Hans: 用来确定主体和风格的图片，比如人物、产品或场景。格式要求与首帧相同。所选模型能收几张，会在提交前检查。
+      ja_JP: 人物、商品、場所など、被写体やスタイルを決めるための画像です。対応する形式は開始フレームと同じです。モデルが受け付けられる枚数かどうかは、送信前に確認されます。
+      pt_BR: Imagens que definem o que aparece no clipe e o estilo, como um personagem, um produto ou um lugar. Os formatos são os mesmos do quadro inicial. Antes de qualquer envio, a ferramenta confere se o modelo aceita essa quantidade.
     llm_description: Picture files that show the subject or the style to follow, if the user gave any.
   - name: reference_picture_urls
     type: string
@@ -71,9 +91,13 @@ parameters:
     label:
       en_US: Reference picture links
       zh_Hans: 参考图片链接
+      ja_JP: 参照画像のリンク
+      pt_BR: Links das imagens de referência
     human_description:
       en_US: Or public https links to such pictures, separated by commas or new lines.
       zh_Hans: 或者填写这些图片的公开 https 链接，用逗号或换行分隔。
+      ja_JP: または、公開されている参照画像の https リンクを入力します。複数ある場合は、カンマか改行で区切ってください。
+      pt_BR: Ou links https públicos para essas imagens, separados por vírgulas ou quebras de linha.
     llm_description: Public https links to pictures that show the subject or the style to follow, separated by commas. Only links the user gave, never ones you made up.
   - name: aspect_ratio
     type: select
@@ -82,47 +106,69 @@ parameters:
     label:
       en_US: Aspect ratio
       zh_Hans: 画面比例
+      ja_JP: アスペクト比
+      pt_BR: Proporção
     human_description:
       en_US: The clip's shape. Left empty, it is 16:9, or the first frame's shape when there is one. Whether the model makes it is checked before anything is sent.
       zh_Hans: 片段的画面比例。不填时为 16:9；有首帧时沿用首帧的比例。所选模型是否支持，会在提交前检查。
+      ja_JP: クリップの縦横比です。空欄なら 16:9、開始フレームがある場合はその縦横比になります。モデルが対応しているかどうかは、送信前に確認されます。
+      pt_BR: A proporção do clipe. Se ficar em branco, será 16:9 ou, quando houver um quadro inicial, a proporção dele. Antes de qualquer envio, a ferramenta confere se o modelo aceita essa proporção.
     llm_description: The clip's shape, 16:9 for landscape, 9:16 for a vertical phone video, 1:1 for a square. Leave it empty unless the user asked for a shape.
     options:
       - value: "16:9"
         label:
           en_US: 16:9 landscape
           zh_Hans: 16:9 横屏
+          ja_JP: 16:9 横長
+          pt_BR: 16:9 horizontal
       - value: "9:16"
         label:
           en_US: 9:16 vertical
           zh_Hans: 9:16 竖屏
+          ja_JP: 9:16 縦長
+          pt_BR: 9:16 vertical
       - value: "1:1"
         label:
           en_US: 1:1 square
           zh_Hans: 1:1 方形
+          ja_JP: 1:1 正方形
+          pt_BR: 1:1 quadrado
       - value: "4:3"
         label:
           en_US: "4:3"
           zh_Hans: "4:3"
+          ja_JP: "4:3"
+          pt_BR: "4:3"
       - value: "3:4"
         label:
           en_US: "3:4"
           zh_Hans: "3:4"
+          ja_JP: "3:4"
+          pt_BR: "3:4"
       - value: "21:9"
         label:
           en_US: 21:9 wide
           zh_Hans: 21:9 宽银幕
+          ja_JP: 21:9 ワイド
+          pt_BR: 21:9 panorâmico
       - value: "3:2"
         label:
           en_US: "3:2"
           zh_Hans: "3:2"
+          ja_JP: "3:2"
+          pt_BR: "3:2"
       - value: "2:3"
         label:
           en_US: "2:3"
           zh_Hans: "2:3"
+          ja_JP: "2:3"
+          pt_BR: "2:3"
       - value: adaptive
         label:
           en_US: adaptive, from the first frame
           zh_Hans: adaptive，沿用首帧
+          ja_JP: adaptive（開始フレームに合わせる）
+          pt_BR: adaptive, conforme o quadro inicial
   - name: model
     type: dynamic-select
     required: true
@@ -131,9 +177,13 @@ parameters:
     label:
       en_US: Model
       zh_Hans: 模型
+      ja_JP: モデル
+      pt_BR: Modelo
     human_description:
       en_US: The model that makes the clip. You set it here; an agent isn't shown it. In a workflow node on Dify 1.20 or later, each option shows the model's price per second, read live from loopling. "List video models" shows the prices everywhere.
       zh_Hans: 生成片段的模型。由你在这里设定，智能体看不到它。在 Dify 1.20 及更高版本的工作流节点里，每个选项都显示该模型的每秒价格，实时从 loopling 读取。在任何地方都可以用“列出视频模型”查看价格。
+      ja_JP: クリップを生成するモデルです。ここで設定します（エージェントには表示されません）。Dify 1.20 以降のワークフローのノードでは、各選択肢に、loopling から読み込んだ最新の料金（1秒あたり）が表示されます。「動画モデルを一覧表示」を使えば、どこでも料金を確認できます。
+      pt_BR: O modelo que gera o clipe. Você o escolhe aqui; o agente não vê essa opção. Em um nó de fluxo de trabalho no Dify 1.20 ou posterior, cada opção mostra o preço por segundo do modelo, consultado em tempo real na loopling. "Listar modelos de vídeo" mostra os preços em qualquer lugar.
     # Where Dify's page loads the live list, that list replaces this one. Pages that do not load it
     # (a workflow node before Dify 1.20, an Agent node) show this one: names only, never a price.
     options:
@@ -141,58 +191,86 @@ parameters:
         label:
           en_US: Seedance 2.6
           zh_Hans: Seedance 2.6
+          ja_JP: Seedance 2.6
+          pt_BR: Seedance 2.6
       - value: seedance-2.6-flash
         label:
           en_US: Seedance 2.6 Flash
           zh_Hans: Seedance 2.6 Flash
+          ja_JP: Seedance 2.6 Flash
+          pt_BR: Seedance 2.6 Flash
       - value: seedance-2.5
         label:
           en_US: Seedance 2.5
           zh_Hans: Seedance 2.5
+          ja_JP: Seedance 2.5
+          pt_BR: Seedance 2.5
       - value: seedance-2.5-flash
         label:
           en_US: Seedance 2.5 Flash
           zh_Hans: Seedance 2.5 Flash
+          ja_JP: Seedance 2.5 Flash
+          pt_BR: Seedance 2.5 Flash
       - value: happywan
         label:
           en_US: HappyWan
           zh_Hans: HappyWan
+          ja_JP: HappyWan
+          pt_BR: HappyWan
       - value: magi-2
         label:
           en_US: MAGI-2
           zh_Hans: MAGI-2
+          ja_JP: MAGI-2
+          pt_BR: MAGI-2
       - value: kling-4.5
         label:
           en_US: Kling 4.5
           zh_Hans: Kling 4.5
+          ja_JP: Kling 4.5
+          pt_BR: Kling 4.5
       - value: kling-4.0
         label:
           en_US: Kling 4.0
           zh_Hans: Kling 4.0
+          ja_JP: Kling 4.0
+          pt_BR: Kling 4.0
       - value: pixverse-v7
         label:
           en_US: PixVerse V7
           zh_Hans: PixVerse V7
+          ja_JP: PixVerse V7
+          pt_BR: PixVerse V7
       - value: omni-1.2-flash
         label:
           en_US: Gemini Omni 1.2 Flash
           zh_Hans: Gemini Omni 1.2 Flash
+          ja_JP: Gemini Omni 1.2 Flash
+          pt_BR: Gemini Omni 1.2 Flash
       - value: muse-video-2
         label:
           en_US: Muse Video 2
           zh_Hans: Muse Video 2
+          ja_JP: Muse Video 2
+          pt_BR: Muse Video 2
       - value: seedance-2.0-mini
         label:
           en_US: Seedance 2.0 Mini
           zh_Hans: Seedance 2.0 Mini
+          ja_JP: Seedance 2.0 Mini
+          pt_BR: Seedance 2.0 Mini
       - value: seedance-2.0
         label:
           en_US: Seedance 2.0
           zh_Hans: Seedance 2.0
+          ja_JP: Seedance 2.0
+          pt_BR: Seedance 2.0
       - value: seedance-2.0-fast
         label:
           en_US: Seedance 2.0 Fast
           zh_Hans: Seedance 2.0 Fast
+          ja_JP: Seedance 2.0 Fast
+          pt_BR: Seedance 2.0 Fast
   - name: model_id
     type: string
     required: false
@@ -200,9 +278,13 @@ parameters:
     label:
       en_US: Model id
       zh_Hans: 模型 id
+      ja_JP: モデルID
+      pt_BR: ID do modelo
     human_description:
       en_US: A model's id, such as kling-4.5, to use instead of the picked model. An agent app shows no list, so type the id here, or leave it empty for HappyWan.
       zh_Hans: 填写模型的 id（例如 kling-4.5），用它代替列表里选的模型。智能体应用不显示列表：请在这里填写 id，不填则使用 HappyWan。
+      ja_JP: モデルのID（例：kling-4.5）です。入力すると、一覧で選んだモデルの代わりに使われます。エージェントアプリでは一覧が表示されないので、ここにIDを入力してください。空欄の場合は HappyWan になります。
+      pt_BR: O ID de um modelo, como kling-4.5, para usar no lugar do modelo escolhido na lista. Um app de agente não mostra a lista; digite o ID aqui ou deixe em branco para usar o HappyWan.
   - name: resolution
     type: select
     required: true
@@ -211,30 +293,44 @@ parameters:
     label:
       en_US: Resolution
       zh_Hans: 分辨率
+      ja_JP: 解像度
+      pt_BR: Resolução
     human_description:
       en_US: The clip's resolution. A model's price per second depends on it; "List video models" shows each one. A resolution the model does not make is refused before anything is sent.
       zh_Hans: 片段的分辨率。模型的每秒价格随分辨率而不同，“列出视频模型”会列出每一档。模型不支持的分辨率会在提交前被拒绝。
+      ja_JP: クリップの解像度です。1秒あたりの料金は解像度によって変わります。解像度ごとの料金は「動画モデルを一覧表示」で確認できます。モデルが対応していない解像度は、送信前にエラーになります。
+      pt_BR: A resolução do clipe. O preço por segundo de um modelo depende dela; "Listar modelos de vídeo" mostra o preço de cada uma. Uma resolução que o modelo não oferece é recusada antes de qualquer envio.
     options:
       - value: 480p
         label:
           en_US: "480p"
           zh_Hans: "480p"
+          ja_JP: "480p"
+          pt_BR: "480p"
       - value: 720p
         label:
           en_US: "720p"
           zh_Hans: "720p"
+          ja_JP: "720p"
+          pt_BR: "720p"
       - value: 1080p
         label:
           en_US: "1080p"
           zh_Hans: "1080p"
+          ja_JP: "1080p"
+          pt_BR: "1080p"
       - value: 2k
         label:
           en_US: "2k"
           zh_Hans: "2k"
+          ja_JP: "2k"
+          pt_BR: "2k"
       - value: 4k
         label:
           en_US: "4k"
           zh_Hans: "4k"
+          ja_JP: "4k"
+          pt_BR: "4k"
   - name: duration
     type: number
     required: true
@@ -244,9 +340,13 @@ parameters:
     label:
       en_US: Length (seconds)
       zh_Hans: 时长（秒）
+      ja_JP: 長さ（秒）
+      pt_BR: Duração (segundos)
     human_description:
       en_US: How long the clip runs, in whole seconds. The clip costs the model's price per second times this length. A length the model does not make is refused before anything is sent.
       zh_Hans: 片段时长，以整秒计。片段费用等于模型的每秒价格乘以这个时长。模型不支持的时长会在提交前被拒绝。
+      ja_JP: クリップの長さを、整数の秒数で指定します。クリップの料金は、モデルの1秒あたりの料金 × この長さです。モデルが対応していない長さは、送信前にエラーになります。
+      pt_BR: A duração do clipe, em segundos inteiros. O clipe custa o preço por segundo do modelo vezes essa duração. Uma duração que o modelo não oferece é recusada antes de qualquer envio.
   - name: sound
     type: boolean
     required: false
@@ -255,9 +355,13 @@ parameters:
     label:
       en_US: Sound
       zh_Hans: 声音
+      ja_JP: 音声
+      pt_BR: Som
     human_description:
       en_US: Make the clip with sound. Some models always make sound.
       zh_Hans: 生成带声音的片段。有些模型总是带声音。
+      ja_JP: 音声付きでクリップを生成します。モデルによっては、常に音声が付きます。
+      pt_BR: Gera o clipe com som. Alguns modelos sempre geram som.
   - name: wait
     type: select
     required: false
@@ -266,22 +370,32 @@ parameters:
     label:
       en_US: Wait for the clip
       zh_Hans: 等待片段
+      ja_JP: クリップの完成を待つ
+      pt_BR: Esperar pelo clipe
     human_description:
       en_US: A clip usually takes 1 to 10 minutes, a long one more. If it is not ready when the wait ends, the tool answers with its id and "still being made", and "Get a video clip" picks it up. In an Agent node it waits 4 minutes at most. A self-hosted Dify ends a plugin call after 10 minutes by default (PLUGIN_MAX_EXECUTION_TIMEOUT).
       zh_Hans: 一段片段通常需要 1 到 10 分钟，长的会更久。等待结束时如果还没做好，工具会返回它的 id 和“仍在生成”，之后用“获取视频片段”取回。在 Agent 节点里最多等待 4 分钟。自托管的 Dify 默认在 10 分钟后结束一次插件调用（PLUGIN_MAX_EXECUTION_TIMEOUT）。
+      ja_JP: クリップの生成には通常1分から10分ほどかかり、長いクリップではさらに時間がかかります。待ち時間内に完成しなければ、ツールはクリップのIDと、まだ生成中である旨を返します。そのクリップは「動画クリップを取得」で受け取れます。Agent ノードで待つのは最大4分です。セルフホストの Dify は、デフォルト設定ではプラグインの呼び出しを10分で打ち切ります（PLUGIN_MAX_EXECUTION_TIMEOUT）。
+      pt_BR: Um clipe costuma levar de 1 a 10 minutos; um clipe longo leva mais. Se ele não ficar pronto até o fim da espera, a ferramenta responde com o ID e avisa que o clipe ainda está sendo gerado. Depois, use "Obter clipe de vídeo" para buscá-lo. Em um nó Agent, a espera é de no máximo 4 minutos. Por padrão, um Dify auto-hospedado encerra a chamada de um plugin após 10 minutos (PLUGIN_MAX_EXECUTION_TIMEOUT).
     options:
       - value: "240"
         label:
           en_US: Up to 4 minutes
           zh_Hans: 最多 4 分钟
+          ja_JP: 最大4分
+          pt_BR: Até 4 minutos
       - value: "480"
         label:
           en_US: Up to 8 minutes (self-hosted Dify)
           zh_Hans: 最多 8 分钟（自托管 Dify）
+          ja_JP: 最大8分（セルフホストの Dify）
+          pt_BR: Até 8 minutos (Dify auto-hospedado)
       - value: "0"
         label:
           en_US: "Don't wait: answer with the id"
           zh_Hans: 不等待：只返回 id
+          ja_JP: 待たない（IDだけを返す）
+          pt_BR: "Não esperar: responder com o ID"
 output_schema:
   type: object
   properties:
