@@ -7,7 +7,7 @@
 | [Claude Code](https://claude.com/claude-code) | The [MCP server](mcp/README.md) and the [`ai-video`](skills/ai-video/SKILL.md) skill | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install loopling@loopling` | In the browser |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | The MCP server and the skill | `gemini extensions install https://github.com/loopling-ai/loopling-plugins` | In the browser |
 | [Orca](https://github.com/stablyai/orca) | The MCP server | **Open in Orca** on [its plugin page](https://orca.dev/plugins/loopling-ai/loopling-plugins) | In the browser |
-| Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add loopling-ai/loopling-plugins --skill ai-video` | In the browser, or API key |
+| Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add https://loopling.ai` | In the browser, or API key |
 | Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install loopling-ai/loopling-plugins/hermes --enable` | API key |
 | [InvokeAI](https://github.com/invoke-ai/InvokeAI) | [A video node](invokeai/README.md) for its workflow editor | Paste `https://github.com/loopling-ai/loopling-plugins` as the Git URL in the Nodes manager | API key |
@@ -20,14 +20,26 @@ What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 
 ## No plugin needed
 
-These take our address, `https://loopling.ai/v1`, and a key. Each has its steps:
+These take our address and a key. Each app's steps say what to type where, and we made a clip with them before we wrote them down:
 
 | For | Step by step |
 | --- | --- |
 | [n8n](https://github.com/n8n-io/n8n) | [AI video in n8n](https://loopling.ai/developers/docs/n8n), with workflows to paste |
 | [OpenClaw](https://github.com/openclaw/openclaw) | [AI video in OpenClaw](https://loopling.ai/developers/docs/openclaw) |
-| Open WebUI, openfilm, Agnes Harness, Marinara Engine, Pi Bot | [AI video in the apps you use](https://loopling.ai/developers/docs/apps) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | [AI video in Open WebUI](https://loopling.ai/developers/docs/quickstart#sec-open-webui) |
+| [openfilm](https://github.com/openfilm/openfilm) | [AI video in openfilm](https://loopling.ai/developers/docs/apps#sec-openfilm) |
+| [Agnes Harness](https://github.com/AgnesAI-Labs/agnes-harness) | [AI video in Agnes Harness](https://loopling.ai/developers/docs/apps#sec-agnes-harness) |
+| [Marinara Engine](https://github.com/Pasta-Devs/Marinara-Engine) | [AI video in Marinara Engine](https://loopling.ai/developers/docs/apps#sec-marinara-engine) |
+| [Pi Bot](https://github.com/pibotspace/PiBot) | [AI video in Pi Bot](https://loopling.ai/developers/docs/apps#sec-pi-bot) |
+| [Jellyfish](https://github.com/Forget-C/Jellyfish) | [AI video in Jellyfish](https://loopling.ai/developers/docs/apps#sec-jellyfish) |
+| [ArcReel](https://github.com/ArcReel/ArcReel) | [AI video in ArcReel](https://loopling.ai/developers/docs/apps#sec-arcreel) |
+| [BeefTV](https://github.com/glanderness/BeefTV) | [AI video in BeefTV](https://loopling.ai/developers/docs/apps#sec-beeftv) |
+| [infinite-canvas](https://github.com/basketikun/infinite-canvas) | [AI video in infinite-canvas](https://loopling.ai/developers/docs/apps#sec-infinite-canvas) |
+| [infinite-canvas, tigerowo's version](https://github.com/tigerowo/infinite-canvas) | [AI video in infinite-canvas, tigerowo's version](https://loopling.ai/developers/docs/apps#sec-infinite-canvas-tigerowo) |
+| [moyin-creator](https://github.com/MemeCalculate/moyin-creator) | [AI video in moyin-creator](https://loopling.ai/developers/docs/apps#sec-moyin-creator) |
+| [open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas) | [AI video in open-ai-canvas](https://loopling.ai/developers/docs/apps#sec-open-ai-canvas) |
 | Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative), or have your assistant move it: [`sora-api-migration`](#without-an-account) |
+| Any program that reads an OpenAPI file: Open WebUI's tools, Dify, LibreChat, Postman, code generators | Give it `https://loopling.ai/openapi.json`, or `https://loopling.ai/openapi-tools.json` for an assistant |
 
 ## Without an account
 
