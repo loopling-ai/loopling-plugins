@@ -30,7 +30,7 @@ Write down each kind of clip the code makes: model, seconds, size, and whether i
 | Extend, only to get a longer clip | One order: several models make 20 seconds and more in one go. |
 | Remix, edit, extend | The hosted routes have no call of the same name, but several do the job on a finished MP4, old Sora clips included: OpenRouter and loopling with a `task` of `edit` or `extend`, Google's Omni Flash in a follow-up turn. Look up which models do it, and whether the source's seconds are charged too. |
 | Characters | Reference pictures, on a model that takes them. |
-| Thumbnail and spritesheet | Take a frame from the MP4, in the format the project used (Sora's thumbnail was a WebP): `ffmpeg -ss 1 -i clip.mp4 -frames:v 1 thumb.webp`. `ffmpeg` is then a new requirement on their machines: say so, and look in `ffmpeg -encoders` whether it can write that format before a clip is paid for. |
+| Thumbnail and spritesheet | loopling answers Sora's own call for a thumbnail (`variant=thumbnail`) with a JPEG, at most 480 pixels on its longer side. Look up what the other routes do. Where there is none, and for a spritesheet, cut it from the MP4, in the format the project used (Sora's thumbnail was a WebP): `ffmpeg -ss 1 -i clip.mp4 -frames:v 1 thumb.webp`. `ffmpeg` is then a new requirement on their machines: say so, and look in `ffmpeg -encoders` whether it can write that format before a clip is paid for. |
 | Batch API, list, webhooks | Each service has its own way, or none. |
 | Stored `video_…` ids | They were OpenAI's. No other service can read them: a clip that was never downloaded has to be made again. |
 | The old `sora` skill, `scripts/sora.py` | It lets only `sora-2` and `sora-2-pro` through. Offer to take it out. |
