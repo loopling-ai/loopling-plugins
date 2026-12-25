@@ -27,17 +27,20 @@ These take our address, `https://loopling.ai/v1`, and a key. Each has its steps:
 | [n8n](https://github.com/n8n-io/n8n) | [AI video in n8n](https://loopling.ai/developers/docs/n8n), with workflows to paste |
 | [OpenClaw](https://github.com/openclaw/openclaw) | [AI video in OpenClaw](https://loopling.ai/developers/docs/openclaw) |
 | Open WebUI, openfilm, Agnes Harness, Marinara Engine, Pi Bot | [AI video in the apps you use](https://loopling.ai/developers/docs/apps) |
-| Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative) |
+| Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative), or have your assistant move it: [`sora-api-migration`](#without-an-account) |
 
-## Without an account: web-video
+## Without an account
 
-[`web-video`](web-video/README.md) finds the videos of a website in its source, says which do not play on phones, which are slow and why, and puts the code and the files right. It runs on your computer, offline.
+- [`web-video`](web-video/README.md) finds the videos of a website in its source, says which do not play on phones, which are slow and why, and puts the code and the files right. It runs on your computer, offline.
+- [`sora-api-migration`](sora-api-migration/README.md) moves code off OpenAI's closed Sora API: it finds every call, shows the services that still run, ours among them, and changes the code after your choice.
 
 | For | Install |
 | --- | --- |
 | [Copilot CLI](https://github.com/github/copilot-cli) | `copilot plugin marketplace add loopling-ai/loopling-plugins && copilot plugin install web-video@loopling` |
 | [Claude Code](https://claude.com/claude-code) | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install web-video@loopling` |
 | Any agent that takes [skills](https://agentskills.io) | `npx skills add loopling-ai/loopling-plugins --skill web-video` |
+
+For the other one, write `sora-api-migration` where it says `web-video`.
 
 ## Your account
 

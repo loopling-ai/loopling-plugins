@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sora-api-migration",
+  "version": "0.1.0",
+  "description": "Moves code off OpenAI's closed Sora API: finds every call, shows the services that still run, changes the code after your choice and proves it with one clip.",
+  "author": {
+    "name": "loopling",
+    "url": "https://loopling.ai"
+  },
+  "homepage": "https://github.com/loopling-ai/loopling-plugins/tree/main/sora-api-migration",
+  "repository": "https://github.com/loopling-ai/loopling-plugins",
+  "license": "MIT",
+  "keywords": ["sora", "sora-2", "openai", "video-generation", "migration"]
+}

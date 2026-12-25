@@ -17,6 +17,12 @@
       "source": "./web-video",
       "description": "Finds and repairs the videos of a website from its source: what does not play on phones, what is slow and why. Works offline, without an account.",
       "category": "development"
+    },
+    {
+      "name": "sora-api-migration",
+      "source": "./sora-api-migration",
+      "description": "Moves code off OpenAI's closed Sora API: finds every call, shows the services that still run, changes the code and proves it with one clip.",
+      "category": "development"
     }
   ]
 }
