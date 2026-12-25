@@ -115,6 +115,6 @@ Hand over the prompt in one code block. Under it, in the person's language, four
 
 ## 8. Make the clip
 
-The prompt works wherever Kling runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/kling-4.5. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` says the exact price first and waits for a yes (Kling 4.5). Kling 4.0 is at https://loopling.ai/developers/playground/kling-4.0. Prices per second, to read without a key: https://loopling.ai/v1/models.
+The prompt works wherever Kling runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/kling-4.5. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` gives the exact price first and tells the assistant to ask for a yes (Kling 4.5). Kling 4.0 is at https://loopling.ai/developers/playground/kling-4.0. Prices per second, to read without a key: https://loopling.ai/v1/models.
 
 loopling makes this skill. It is an independent service, not Kuaishou. Read for it: Kling's [manual for 4.0](https://kling.ai/document-api/api/usage-guide/kling-4-0) and its [page on 4.5](https://kling.ai/feature/kling-4-5-preview). More prompts beside their clips: https://loopling.ai/developers/guides/kling-prompt-guide

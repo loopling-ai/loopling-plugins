@@ -14,7 +14,7 @@ const OMNI = 'https://aistudio.google.com/docs/omni'
 const MAGI = 'https://sand.ai/resource/magi-2-prompt-guide/'
 const WAN = 'https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide'
 
-const BY_MCP = 'From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` says the exact price first and waits for a yes'
+const BY_MCP = 'From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` gives the exact price first and tells the assistant to ask for a yes'
 
 const FRAMES = 'As the **first frame**, the clip opens on that very picture. Do not describe it again: say what happens next. A last frame is where the clip ends.'
 const BOTH = 'Frames or references in one clip, not both.'
@@ -35,7 +35,7 @@ const MODELS = [
     tried: {
       by: 'Seedance 2.6 Flash, 10 seconds, 9:16',
       words: 'Coffee shop ad, one continuous take. A white cup of latte on a wooden cafe counter, morning sun. Its foam heart beats twice, peels up and hops onto the rim. A barista in a mustard apron laughs; the heart dives back into the same white cup and lies flat, and she slides it toward the camera. The camera starts close on the foam and pulls back to her smile. Sound: two soft heartbeats, a tiny splash, her laugh. No music.',
-      came: 'It came on the first try, in this order and in one take. The heart floated over the rim where it was to hop onto it.',
+      came: 'It came on the first try, in this order and in one take. The heart beat three times, not twice, and floated over the cup where it was to hop onto the rim.',
     },
     long: `open with one sentence that sums up the clip, go shot by shot, by number or by time, and close with what stays the same throughout ([guide](${SEEDANCE_GUIDE})).`,
     files: [

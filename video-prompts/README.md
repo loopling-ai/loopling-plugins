@@ -16,7 +16,7 @@ Each file says in which order to write, how much fits into 5, 10, 15 or 30 secon
 
 | For | Install |
 | --- | --- |
-| Any agent that takes [skills](https://agentskills.io), one skill | `npx skills add loopling-ai/loopling-plugins --skill seedance-prompt` |
+| Any agent that takes [skills](https://agentskills.io), one skill | `npx skills add loopling-ai/loopling-plugins --skill seedance-prompt -g` |
 | [Claude Code](https://claude.com/claude-code), all five | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install video-prompts@loopling` |
 | [Copilot CLI](https://github.com/github/copilot-cli), all five | `copilot plugin marketplace add loopling-ai/loopling-plugins && copilot plugin install video-prompts@loopling` |
 

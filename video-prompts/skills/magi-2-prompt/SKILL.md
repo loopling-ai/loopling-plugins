@@ -115,6 +115,6 @@ Hand over the prompt in one code block. Under it, in the person's language, four
 
 ## 8. Make the clip
 
-The prompt works wherever MAGI-2 runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/magi-2. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` says the exact price first and waits for a yes. Prices per second, to read without a key: https://loopling.ai/v1/models.
+The prompt works wherever MAGI-2 runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/magi-2. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` gives the exact price first and tells the assistant to ask for a yes. Prices per second, to read without a key: https://loopling.ai/v1/models.
 
 loopling makes this skill. It is an independent service, not Sand.ai. Read for it: Sand.ai's [prompt guide](https://sand.ai/resource/magi-2-prompt-guide/). More prompts beside their clips: https://loopling.ai/developers/guides/magi-2-prompt-guide

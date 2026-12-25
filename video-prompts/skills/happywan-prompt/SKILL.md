@@ -114,6 +114,6 @@ Hand over the prompt in one code block. Under it, in the person's language, four
 
 ## 8. Make the clip
 
-The prompt works wherever HappyWan runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/happywan. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` says the exact price first and waits for a yes. A draft costs least at 480p. Prices per second, to read without a key: https://loopling.ai/v1/models.
+The prompt works wherever HappyWan runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/happywan. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` gives the exact price first and tells the assistant to ask for a yes. A draft costs least at 480p. Prices per second, to read without a key: https://loopling.ai/v1/models.
 
 loopling makes this skill. It is an independent service, not Alibaba. Read for it: Alibaba's [prompt guide](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide). More prompts beside their clips: https://loopling.ai/developers/guides/happywan-prompt-guide

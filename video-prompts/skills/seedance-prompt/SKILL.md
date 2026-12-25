@@ -35,7 +35,7 @@ Written by these steps, for Seedance 2.6 Flash, 10 seconds, 9:16:
 Coffee shop ad, one continuous take. A white cup of latte on a wooden cafe counter, morning sun. Its foam heart beats twice, peels up and hops onto the rim. A barista in a mustard apron laughs; the heart dives back into the same white cup and lies flat, and she slides it toward the camera. The camera starts close on the foam and pulls back to her smile. Sound: two soft heartbeats, a tiny splash, her laugh. No music.
 ```
 
-It came on the first try, in this order and in one take. The heart floated over the rim where it was to hop onto it.
+It came on the first try, in this order and in one take. The heart beat three times, not twice, and floated over the cup where it was to hop onto the rim.
 
 ## 3. Several shots
 
@@ -116,6 +116,6 @@ Hand over the prompt in one code block. Under it, in the person's language, four
 
 ## 8. Make the clip
 
-The prompt works wherever Seedance runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/seedance-2.6. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` says the exact price first and waits for a yes. A draft costs least on 2.6 Flash at 480p. Prices per second, to read without a key: https://loopling.ai/v1/models.
+The prompt works wherever Seedance runs, so use what the person has. At loopling, in a browser, with the price beside the button: https://loopling.ai/developers/playground/seedance-2.6. From an assistant, its MCP server `https://loopling.ai/mcp` or the skill `npx skills add https://loopling.ai` gives the exact price first and tells the assistant to ask for a yes. A draft costs least on 2.6 Flash at 480p. Prices per second, to read without a key: https://loopling.ai/v1/models.
 
 loopling makes this skill. It is an independent service, not ByteDance. Read for it: ByteDance's [tutorial](https://docs.byteplus.com/en/docs/ModelArk/seedance-2-6) and [prompt guide](https://docs.byteplus.com/en/docs/ModelArk/seedance-2-5-prompt-guide). More prompts beside their clips: https://loopling.ai/developers/guides/seedance-prompt-guide
