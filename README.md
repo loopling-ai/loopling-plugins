@@ -50,6 +50,7 @@ These take our address and a key. Each app's steps say what to type where, and w
 
 - [`web-video`](web-video/README.md) finds the videos of a website in its source, says which do not play on phones, which are slow and why, and puts the code and the files right. It runs on your computer, offline.
 - [`sora-api-migration`](sora-api-migration/README.md) moves code off OpenAI's closed Sora API: it finds every call, shows the services that still run, ours among them, and changes the code after your choice.
+- [`video-prompts`](video-prompts/README.md) writes prompts for AI video models, fits a script into the seconds a clip has, and repairs a prompt that missed: one skill each for Seedance, Kling, Gemini Omni, MAGI-2 and HappyWan. It works wherever the model runs.
 
 | For | Install |
 | --- | --- |
@@ -57,7 +58,7 @@ These take our address and a key. Each app's steps say what to type where, and w
 | [Claude Code](https://claude.com/claude-code) | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install web-video@loopling` |
 | Any agent that takes [skills](https://agentskills.io) | `npx skills add loopling-ai/loopling-plugins --skill web-video` |
 
-For the other one, write `sora-api-migration` where it says `web-video`.
+For the others, write `sora-api-migration` or `video-prompts` where it says `web-video`. With `npx skills add` the prompt skills go by model: `seedance-prompt`, `kling-prompt`, `gemini-omni-prompt`, `magi-2-prompt`, `happywan-prompt`.
 
 ## Your account
 
