@@ -1,7 +1,7 @@
 {
   "name": "loopling",
-  "version": "1.0.1",
-  "description": "AI video clips from text or a picture, and finished films, on your own loopling account.",
+  "version": "1.0.2",
+  "description": "AI video generation: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, and finished films, on your own loopling account.",
   "mcpServers": {
     "loopling": {
       "type": "http",

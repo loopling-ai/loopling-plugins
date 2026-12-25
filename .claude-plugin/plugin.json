@@ -1,7 +1,7 @@
 {
   "name": "loopling",
-  "version": "1.0.1",
-  "description": "AI video clips from text or a picture, and finished films, on your own loopling account. Adds loopling's MCP server and the ai-video skill.",
+  "version": "1.0.2",
+  "description": "AI video generation: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, and finished films, on your own loopling account. Adds loopling's MCP server and the ai-video skill.",
   "author": {
     "name": "loopling",
     "url": "https://loopling.ai"
@@ -10,5 +10,5 @@
   "privacyPolicyUrl": "https://loopling.ai/legal/privacy",
   "repository": "https://github.com/loopling-ai/loopling-plugins",
   "license": "MIT",
-  "keywords": ["ai-video", "text-to-video", "image-to-video", "video-generation", "mcp"]
+  "keywords": ["ai-video", "text-to-video", "image-to-video", "video-generation", "video-generator", "seedance", "kling", "mcp"]
 }

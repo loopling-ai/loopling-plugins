@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
   "id": "loopling",
-  "name": "loopling",
-  "version": "1.0.0",
-  "description": "AI video clips from text or a picture, and finished films, on your own loopling account. Adds loopling's MCP server.",
+  "name": "loopling AI video",
+  "version": "1.0.1",
+  "description": "AI video generation: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, and finished films, on your own loopling account. Adds loopling's MCP server.",
   "author": {
     "name": "loopling",
     "url": "https://loopling.ai"

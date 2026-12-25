@@ -1,6 +1,6 @@
 {
   "name": "loopling",
-  "description": "Video clips and films on your own loopling account.",
+  "description": "AI video generation on your own loopling account. Also web-video and sora-api-migration, which need no account.",
   "owner": {
     "name": "loopling",
     "url": "https://loopling.ai"
@@ -9,7 +9,7 @@
     {
       "name": "loopling",
       "source": "./",
-      "description": "AI video clips from text or a picture, and finished films, on your own loopling account.",
+      "description": "AI video generation: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, and finished films, on your own loopling account.",
       "category": "media"
     },
     {

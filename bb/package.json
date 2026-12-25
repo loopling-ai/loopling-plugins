@@ -1,7 +1,7 @@
 {
   "name": "bb-plugin-loopling",
-  "version": "0.1.0",
-  "description": "Make short video clips in a thread with loopling's API, on your own account and only after your yes to the price.",
+  "version": "0.1.1",
+  "description": "AI video generation in a thread: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, on your own loopling account and only after your yes to the price.",
   "type": "module",
   "license": "MIT",
   "author": "loopling (https://loopling.ai)",
@@ -20,6 +20,9 @@
     "video-generation",
     "text-to-video",
     "image-to-video",
+    "ai-video",
+    "seedance",
+    "kling",
     "loopling"
   ],
   "scripts": {
@@ -34,7 +37,7 @@
   },
   "bb": {
     "name": "loopling",
-    "description": "Make short video clips in a thread with loopling's API, on your own account and only after your yes to the price.",
+    "description": "AI video generation in a thread: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, on your own loopling account and only after your yes to the price.",
     "branding": {
       "icon": "./icon.svg"
     },

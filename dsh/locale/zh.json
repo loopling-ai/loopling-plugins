@@ -2,6 +2,6 @@
   "meta": {
     "title": "loopling",
     "detail": "README.zh.md",
-    "description": "用 loopling 的 API，在你自己的账户上用文字和图片生成视频片段，并保存到工作区。每段视频先显示价格，你同意后才会生成。"
+    "description": "AI 视频生成：用 Seedance、可灵 Kling、HappyWan、MAGI-2 等模型做文生视频、图生视频，走你自己的 loopling 账户，保存到工作区。每段视频先显示价格，你同意后才会生成。"
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "dsh-plugin-loopling",
-  "version": "0.1.0",
-  "description": "Video clips from words and pictures in DeepSeek Harness, made by loopling's API on your own account: you say yes to each price, and the clips are saved in the workspace.",
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "loopling", "video"],
+  "version": "0.1.1",
+  "description": "AI video generation in DeepSeek Harness: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, on your own loopling account. You say yes to each price, and the clips are saved in the workspace.",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "loopling", "video", "ai-video", "video-generation", "text-to-video", "image-to-video", "seedance", "kling"],
   "homepage": "https://github.com/loopling-ai/loopling-plugins/tree/main/dsh",
   "bugs": "https://github.com/loopling-ai/loopling-plugins/issues",
   "repository": {
