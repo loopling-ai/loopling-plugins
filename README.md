@@ -36,14 +36,16 @@ These take our address and a key. Each app's steps say what to type where, and w
 | [Jellyfish](https://github.com/Forget-C/Jellyfish) | [AI video in Jellyfish](https://loopling.ai/developers/docs/apps#sec-jellyfish) |
 | [ArcReel](https://github.com/ArcReel/ArcReel) | [AI video in ArcReel](https://loopling.ai/developers/docs/apps#sec-arcreel) |
 | [BeefTV](https://github.com/glanderness/BeefTV) | [AI video in BeefTV](https://loopling.ai/developers/docs/apps#sec-beeftv) |
-| [infinite-canvas](https://github.com/basketikun/infinite-canvas) | [AI video in infinite-canvas](https://loopling.ai/developers/docs/apps#sec-infinite-canvas) |
-| [infinite-canvas, tigerowo's version](https://github.com/tigerowo/infinite-canvas) | [AI video in infinite-canvas, tigerowo's version](https://loopling.ai/developers/docs/apps#sec-infinite-canvas-tigerowo) |
+| [infinite-canvas](https://github.com/basketikun/infinite-canvas) | [AI video in infinite-canvas](https://loopling.ai/developers/docs/infinite-canvas) |
+| [infinite-canvas, tigerowo's version](https://github.com/tigerowo/infinite-canvas) | [AI video in infinite-canvas, tigerowo's version](https://loopling.ai/developers/docs/infinite-canvas#sec-tigerowo) |
 | [moyin-creator](https://github.com/MemeCalculate/moyin-creator) | [AI video in moyin-creator](https://loopling.ai/developers/docs/apps#sec-moyin-creator) |
 | [open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas) | [AI video in open-ai-canvas](https://loopling.ai/developers/docs/apps#sec-open-ai-canvas) |
 | [AI Fusion Video](https://github.com/Stonewuu/ai-fusion-video) | [AI video in AI Fusion Video](https://loopling.ai/developers/docs/apps#sec-ai-fusion-video) |
 | [ClipForge](https://github.com/xixihhhh/clipforge) | [AI video in ClipForge](https://loopling.ai/developers/docs/apps#sec-clipforge) |
 | [Novanova Studio](https://github.com/Swayingleaves/novanova-studio) | [AI video in Novanova Studio](https://loopling.ai/developers/docs/apps#sec-novanova-studio) |
+| [NextCreator](https://github.com/MoonWeSif/NextCreator) | [AI video in NextCreator](https://loopling.ai/developers/docs/apps#sec-nextcreator) |
 | Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative), or have your assistant move it: [`sora-api-migration`](#without-an-account) |
+| Any app, gateway or script made for the Seedance API | [Our address, your key, and the model names it already has](https://loopling.ai/developers/docs/seedance-format) |
 | Any program that reads an OpenAPI file: Open WebUI's tools, Dify, LibreChat, Postman, code generators | Give it `https://loopling.ai/openapi.json`, or `https://loopling.ai/openapi-tools.json` for an assistant |
 
 ## Without an account
