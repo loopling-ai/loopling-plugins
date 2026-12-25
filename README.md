@@ -12,7 +12,7 @@
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install loopling-ai/loopling-plugins/hermes --enable` | API key |
 | [InvokeAI](https://github.com/invoke-ai/InvokeAI) | [A video node](invokeai/README.md) for its workflow editor | Paste `https://github.com/loopling-ai/loopling-plugins` as the Git URL in the Nodes manager | API key |
 | [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) | [Video models](ohmygame/README.md) for `omg gen video` | `omg plugin add loopling-ai/loopling` | API key |
-| [New API](https://github.com/QuantumNous/new-api) | [Video models](new-api/README.md) for a gateway, as a task plugin | [Add its source](new-api/README.md#install) under Plugins → Marketplace | API key |
+| [New API](https://github.com/QuantumNous/new-api) | [Video models](new-api/README.md) for a gateway, as a task plugin | Install **loopling** under Plugins → Marketplace → Community plugins ([step by step](https://loopling.ai/developers/docs/new-api)) | API key |
 | [Dify](https://github.com/langgenius/dify) | [Three video-clip tools](dify/README.md) for workflows, chatflows and agents: make a clip, get a clip, list the models | [Its marketplace](https://marketplace.dify.ai/plugin/loopling-ai/loopling), or search `loopling` there ([step by step](https://loopling.ai/developers/docs/dify)) | API key |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | [Three video-clip tools](dsh/README.md) for its agent: make a clip after your yes to its price, get a clip, list the models | `dsh plugin --profile web add github:loopling-ai/loopling-plugins#path:/dsh` | API key |
 | [bb](https://github.com/get-bb/bb) | [Three video-clip tools](bb/README.md) for its agents: make a clip after your yes to its price, get a clip, list the models | `bb plugin install git:https://github.com/loopling-ai/loopling-plugins.git@main --subdirectory bb` | API key |
@@ -27,7 +27,8 @@ These take our address and a key. Each app's steps say what to type where, and w
 | --- | --- |
 | [n8n](https://github.com/n8n-io/n8n) | [AI video in n8n](https://loopling.ai/developers/docs/n8n), with workflows to paste |
 | [OpenClaw](https://github.com/openclaw/openclaw) | [AI video in OpenClaw](https://loopling.ai/developers/docs/openclaw) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | [AI video in Open WebUI](https://loopling.ai/developers/docs/quickstart#sec-open-webui) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | [AI video in Open WebUI](https://loopling.ai/developers/docs/open-webui) |
+| [LiteLLM](https://github.com/BerriAI/litellm)'s proxy | [AI video through LiteLLM](https://loopling.ai/developers/docs/litellm), with the lines for its config file |
 | [AI SDK](https://github.com/vercel/ai), in TypeScript | [AI video with the AI SDK](https://loopling.ai/developers/docs/ai-sdk) |
 | [openfilm](https://github.com/openfilm/openfilm) | [AI video in openfilm](https://loopling.ai/developers/docs/apps#sec-openfilm) |
 | [Agnes Harness](https://github.com/AgnesAI-Labs/agnes-harness) | [AI video in Agnes Harness](https://loopling.ai/developers/docs/apps#sec-agnes-harness) |
