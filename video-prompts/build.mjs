@@ -102,7 +102,7 @@ const MODELS = [
     versions: 'Gemini Omni 1.2 Flash, the model Google names in place of Veo in the Gemini API',
     maker: 'Google',
     pick: 'Gemini Omni 1.2 Flash',
-    kumo: 'It came on the first try: cuts at 3 and 6 seconds, one bowl throughout, and the sign spelled right. A few noodles lay in the bowl before they were lowered in.',
+    kumo: 'It came on the first try: cuts at 3 and 6 seconds, one bowl throughout, and the sign spelled right. A few noodles lay in the bowl before they were lowered in, and for two seconds the ladle had two handles.',
     longest: 15,
     take: 'in a single continuous shot, no scene cuts',
     english: `Write the prompt in English: Google has not evaluated other languages ([details](${OMNI}#tech-details)).`,
@@ -234,7 +234,7 @@ Shot 2: the red bicycle hangs on a repair stand. A mechanic with a grey beard an
 Shot 3: on the wet street, the woman rides toward us, stands up on the pedals and rings the bell. The camera pulls back in front of her.
 Shot 4: the shop front, straight on. The large sign over the door lights up. It reads "PEDAL" in plain white capitals. The camera pushes in slowly and rests on the sign until the end.
 It is the same red bicycle and the same woman throughout. Sound: the slap of the flat tyre, then the whir of the wheel, then one clear bell ring, then the soft hum of the sign. No music.`,
-  came: 'It came on the first try: four shots with cuts after about 4, 7 and 11 seconds, one bicycle and one woman throughout, and the sign spelled right.',
+  came: 'It came on the first try: four shots with cuts after about 4, 7 and 11 seconds, one bicycle and one woman throughout, and the sign spelled right. It took two details its own way: the tyre looks round, not flat, and the wheel he spins is the rear one.',
 }
 
 const KUMO = `Ramen shop ad in three shots: one bowl comes together and is served under the shop's sign. A small ramen counter at night. Warm lamps hang low over dark wood and light up the steam and a deep black bowl; the room behind is dim.

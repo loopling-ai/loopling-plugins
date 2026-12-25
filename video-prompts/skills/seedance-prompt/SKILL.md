@@ -52,7 +52,7 @@ Shot 4: the shop front, straight on. The large sign over the door lights up. It 
 It is the same red bicycle and the same woman throughout. Sound: the slap of the flat tyre, then the whir of the wheel, then one clear bell ring, then the soft hum of the sign. No music.
 ```
 
-It came on the first try: four shots with cuts after about 4, 7 and 11 seconds, one bicycle and one woman throughout, and the sign spelled right.
+It came on the first try: four shots with cuts after about 4, 7 and 11 seconds, one bicycle and one woman throughout, and the sign spelled right. It took two details its own way: the tyre looks round, not flat, and the wheel he spins is the rear one.
 
 ## 4. How much fits
 

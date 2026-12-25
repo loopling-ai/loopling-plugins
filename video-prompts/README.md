@@ -39,7 +39,7 @@ Every prompt here was written by an assistant that had one of these files, in an
 
 **An ad in four shots.** «15 second vertical ad for my bike repair shop, a few shots, end on our name: PEDAL», on Seedance 2.6 Flash.
 
-![A red bicycle on a flat tyre, a mechanic at the wheel, a woman in a yellow raincoat riding out, the shop sign PEDAL](assets/pedal.jpg)
+![A red bicycle comes in through the door, hangs on a stand while a mechanic watches its wheel turn, a woman in a yellow raincoat rides out, the shop sign PEDAL](assets/pedal.jpg)
 
 **A joke in one take.** «My grandma opens the fridge and finds a tiny dragon eating the leftovers. Funny. 8 seconds.», on Kling 4.5.
 
