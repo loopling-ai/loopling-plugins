@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "video-prompts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Prompt skills for AI video models, one each for Seedance, Kling, Gemini Omni, MAGI-2 and HappyWan: write the prompt, fit it to the seconds, check it against the model's limits, repair it after a clip that missed.",
   "author": {
     "name": "loopling",

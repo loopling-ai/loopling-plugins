@@ -24,7 +24,7 @@ Each file says in which order to write, how much fits into 5, 10, 15 or 30 secon
 
 Every prompt here was written by an assistant that had one of these files, in an earlier wording, and nothing else. Every clip is the first one made from its prompt.
 
-**One prompt, four models.** «10 seconds for my ramen place, vertical, how one bowl comes together, a few shots, our sign says KUMO». The prompt was written with [Gemini Omni's file](skills/gemini-omni-prompt/SKILL.md) and went to the other three as it stood. All four changed shots at 3 and 6 seconds, as written, and spelled the sign right; MAGI-2 also jumped once inside the second shot.
+**One prompt, four models.** «10 seconds for my ramen place, vertical, how one bowl comes together, a few shots, our sign says KUMO». The prompt was written with [Gemini Omni's file](skills/gemini-omni-prompt/SKILL.md) and went to the other three as it stood. All four changed shots at 3 and 6 seconds, as written, and spelled the sign right. Gemini Omni and MAGI-2 also jumped once inside each of the first two shots, from its first action to its second.
 
 | Model | The clip |
 | --- | --- |

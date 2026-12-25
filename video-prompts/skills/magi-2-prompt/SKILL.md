@@ -51,7 +51,7 @@ Ramen shop ad in three shots: one bowl comes together and is served under the sh
 It is the same black bowl and the same cook throughout. Sound: broth running into the bowl, the slap of noodles, the patter of onion, then the bowl sliding over wood. Music: upright bass and brushed drums, slow and soft.
 ```
 
-It came on the first try: cuts at about 3 and 6 seconds, one bowl throughout, and the sign spelled right. Inside the second shot it jumped once, from the egg to the onion: one action there would have been safer.
+It came on the first try: cuts at about 3 and 6 seconds, one bowl throughout, and the sign spelled right. Inside each of the first two shots it jumped once, from the broth to the noodles and from the egg to the onion: one action a shot would have been safer.
 
 ## 4. How much fits
 
