@@ -18,6 +18,17 @@
 
 What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 
+## No plugin needed
+
+These take our address, `https://loopling.ai/v1`, and a key. Each has its steps:
+
+| For | Step by step |
+| --- | --- |
+| [n8n](https://github.com/n8n-io/n8n) | [AI video in n8n](https://loopling.ai/developers/docs/n8n), with workflows to paste |
+| [OpenClaw](https://github.com/openclaw/openclaw) | [AI video in OpenClaw](https://loopling.ai/developers/docs/openclaw) |
+| Open WebUI, openfilm, Agnes Harness, Marinara Engine, Pi Bot | [AI video in the apps you use](https://loopling.ai/developers/docs/apps) |
+| Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative) |
+
 ## Without an account: web-video
 
 [`web-video`](web-video/README.md) finds the videos of a website in its source, says which do not play on phones, which are slow and why, and puts the code and the files right. It runs on your computer, offline.
@@ -34,7 +45,7 @@ What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 - **Models and prices:** https://loopling.ai/developers/pricing, or as JSON at https://loopling.ai/v1/models.
 - **The API behind the plugins:** https://loopling.ai/developers
 
-For ComfyUI there is [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video).
+For ComfyUI there is [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video), and [its steps](https://loopling.ai/developers/docs/comfyui).
 
 ## Something is wrong?
 
