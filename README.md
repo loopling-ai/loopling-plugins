@@ -13,7 +13,7 @@
 | [InvokeAI](https://github.com/invoke-ai/InvokeAI) | [A video node](invokeai/README.md) for its workflow editor | Paste `https://github.com/loopling-ai/loopling-plugins` as the Git URL in the Nodes manager | API key |
 | [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) | [Video models](ohmygame/README.md) for `omg gen video` | `omg plugin add loopling-ai/loopling` | API key |
 | [New API](https://github.com/QuantumNous/new-api) | [Video models](new-api/README.md) for a gateway, as a task plugin | [Add its source](new-api/README.md#install) under Plugins → Marketplace | API key |
-| [Dify](https://github.com/langgenius/dify) | [Three video-clip tools](dify/README.md) for workflows, chatflows and agents: make a clip, get a clip, list the models | [Its marketplace](https://marketplace.dify.ai/plugin/loopling-ai/loopling), or search `loopling` there | API key |
+| [Dify](https://github.com/langgenius/dify) | [Three video-clip tools](dify/README.md) for workflows, chatflows and agents: make a clip, get a clip, list the models | [Its marketplace](https://marketplace.dify.ai/plugin/loopling-ai/loopling), or search `loopling` there ([step by step](https://loopling.ai/developers/docs/dify)) | API key |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | [Three video-clip tools](dsh/README.md) for its agent: make a clip after your yes to its price, get a clip, list the models | `dsh plugin --profile web add github:loopling-ai/loopling-plugins#path:/dsh` | API key |
 | [bb](https://github.com/get-bb/bb) | [Three video-clip tools](bb/README.md) for its agents: make a clip after your yes to its price, get a clip, list the models | `bb plugin install git:https://github.com/loopling-ai/loopling-plugins.git@main --subdirectory bb` | API key |
 
@@ -28,6 +28,7 @@ These take our address and a key. Each app's steps say what to type where, and w
 | [n8n](https://github.com/n8n-io/n8n) | [AI video in n8n](https://loopling.ai/developers/docs/n8n), with workflows to paste |
 | [OpenClaw](https://github.com/openclaw/openclaw) | [AI video in OpenClaw](https://loopling.ai/developers/docs/openclaw) |
 | [Open WebUI](https://github.com/open-webui/open-webui) | [AI video in Open WebUI](https://loopling.ai/developers/docs/quickstart#sec-open-webui) |
+| [AI SDK](https://github.com/vercel/ai), in TypeScript | [AI video with the AI SDK](https://loopling.ai/developers/docs/ai-sdk) |
 | [openfilm](https://github.com/openfilm/openfilm) | [AI video in openfilm](https://loopling.ai/developers/docs/apps#sec-openfilm) |
 | [Agnes Harness](https://github.com/AgnesAI-Labs/agnes-harness) | [AI video in Agnes Harness](https://loopling.ai/developers/docs/apps#sec-agnes-harness) |
 | [Marinara Engine](https://github.com/Pasta-Devs/Marinara-Engine) | [AI video in Marinara Engine](https://loopling.ai/developers/docs/apps#sec-marinara-engine) |
@@ -39,6 +40,9 @@ These take our address and a key. Each app's steps say what to type where, and w
 | [infinite-canvas, tigerowo's version](https://github.com/tigerowo/infinite-canvas) | [AI video in infinite-canvas, tigerowo's version](https://loopling.ai/developers/docs/apps#sec-infinite-canvas-tigerowo) |
 | [moyin-creator](https://github.com/MemeCalculate/moyin-creator) | [AI video in moyin-creator](https://loopling.ai/developers/docs/apps#sec-moyin-creator) |
 | [open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas) | [AI video in open-ai-canvas](https://loopling.ai/developers/docs/apps#sec-open-ai-canvas) |
+| [AI Fusion Video](https://github.com/Stonewuu/ai-fusion-video) | [AI video in AI Fusion Video](https://loopling.ai/developers/docs/apps#sec-ai-fusion-video) |
+| [ClipForge](https://github.com/xixihhhh/clipforge) | [AI video in ClipForge](https://loopling.ai/developers/docs/apps#sec-clipforge) |
+| [Novanova Studio](https://github.com/Swayingleaves/novanova-studio) | [AI video in Novanova Studio](https://loopling.ai/developers/docs/apps#sec-novanova-studio) |
 | Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative), or have your assistant move it: [`sora-api-migration`](#without-an-account) |
 | Any program that reads an OpenAPI file: Open WebUI's tools, Dify, LibreChat, Postman, code generators | Give it `https://loopling.ai/openapi.json`, or `https://loopling.ai/openapi-tools.json` for an assistant |
 
