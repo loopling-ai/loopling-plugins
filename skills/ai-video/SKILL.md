@@ -30,11 +30,12 @@ If the app takes no remote MCP server, or the person wants code, follow [referen
 
 Call `clip_models`. Models, lengths, sizes and rates change: take them from its answer, never from memory.
 
-- Keep what the person asked for. Choose the rest yourself, and say what you chose.
+- Keep what the person asked for. What they left open you choose, and you say what you chose: offer the cheapest that fits and one better, each with its price. A quote costs nothing.
 - What one model does not take, another may. If none does, name the nearest and ask.
-- Write the prompt as one shot: who or what is in it, what happens, the camera, the light, the sound.
-- To start from a picture, send `first_frame_url`. To keep the look of a person, a product or a place, send `reference_image_urls`. A clip takes one or the other.
-- A picture is a direct https link to the file. For a file the person holds, call `attach` with `for` set to `clip`: it gives a link to upload it to, and the id to send in place of a link.
+- Write the prompt as one shot: who or what is in it, what happens, the camera, the light, the sound. If the clip starts from a picture, write only what moves, and that the rest stays as it is: a light or a look named in the prompt can repaint the picture.
+- To animate a picture, send it as `first_frame_url`. To show a person, a product or a place from pictures in a new scene, send `reference_image_urls`. A clip takes one or the other.
+- A clip has sound unless `generate_audio` is false, and some models always add it. The price is the same.
+- A picture is a direct https link to the file. For a file the person holds, say which one would leave their computer and ask. Then call `attach` with `for` set to `clip`: it gives a link to upload it to, and the id to send in place of a link.
 
 ## 3. Say the price and wait
 
