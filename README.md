@@ -30,6 +30,17 @@ These take our address and a key. Each app's steps say what to type where, and w
 | [Open WebUI](https://github.com/open-webui/open-webui) | [AI video in Open WebUI](https://loopling.ai/developers/docs/open-webui) |
 | [LiteLLM](https://github.com/BerriAI/litellm)'s proxy | [AI video through LiteLLM](https://loopling.ai/developers/docs/litellm), with the lines for its config file |
 | [AI SDK](https://github.com/vercel/ai), in TypeScript | [AI video with the AI SDK](https://loopling.ai/developers/docs/ai-sdk) |
+| [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | [AI video in MoneyPrinterTurbo](https://loopling.ai/developers/docs/seedance-apps#sec-moneyprinterturbo) |
+| [Open Design](https://github.com/nexu-io/open-design) | [AI video in Open Design](https://loopling.ai/developers/docs/seedance-apps#sec-open-design) |
+| [DeepTutor](https://github.com/HKUDS/DeepTutor) | [AI video in DeepTutor](https://loopling.ai/developers/docs/seedance-apps#sec-deeptutor) |
+| [Magpie](https://github.com/yetone/magpie) | [AI video through Magpie](https://loopling.ai/developers/docs/apps#sec-magpie) |
+| [OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) | [AI video in OpenMAIC](https://loopling.ai/developers/docs/seedance-apps#sec-openmaic) |
+| [Prompt Optimizer](https://github.com/linshenkx/prompt-optimizer) | [AI video in Prompt Optimizer](https://loopling.ai/developers/docs/seedance-apps#sec-prompt-optimizer) |
+| [Huobao Drama](https://github.com/chatfire-AI/huobao-drama) | [AI video in Huobao Drama](https://loopling.ai/developers/docs/seedance-apps#sec-huobao-drama) |
+| [AxonHub](https://github.com/looplj/axonhub) | [AI video through AxonHub](https://loopling.ai/developers/docs/seedance-apps#sec-axonhub) |
+| [Agency Orchestrator](https://github.com/jnMetaCode/agency-orchestrator) | [AI video in Agency Orchestrator](https://loopling.ai/developers/docs/seedance-apps#sec-agency-orchestrator) |
+| [Reveric](https://github.com/looplj/reveric) | [AI video in Reveric](https://loopling.ai/developers/docs/seedance-apps#sec-reveric) |
+| [video-canvas](https://github.com/zaylora/video-canvas) | [AI video in video-canvas](https://loopling.ai/developers/docs/apps#sec-video-canvas) |
 | [openfilm](https://github.com/openfilm/openfilm) | [AI video in openfilm](https://loopling.ai/developers/docs/apps#sec-openfilm) |
 | [Agnes Harness](https://github.com/AgnesAI-Labs/agnes-harness) | [AI video in Agnes Harness](https://loopling.ai/developers/docs/apps#sec-agnes-harness) |
 | [Marinara Engine](https://github.com/Pasta-Devs/Marinara-Engine) | [AI video in Marinara Engine](https://loopling.ai/developers/docs/apps#sec-marinara-engine) |
