@@ -61,4 +61,4 @@ A clip usually takes a few minutes. Say so, then call `clip_get` with the clip's
 ## Also
 
 - What every tool does and costs: https://github.com/loopling-ai/loopling-plugins/blob/main/mcp/README.md
-- For a finished film instead of one clip, use the server's `say` tool: it takes the person's words to loopling's producer.
+- For a finished film instead of one clip, use the server's film tools. Pass on all the person wrote, a whole script too. The script and its price come first; nothing is filmed before their yes.
