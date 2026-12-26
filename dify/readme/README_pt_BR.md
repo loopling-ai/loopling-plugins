@@ -4,7 +4,7 @@ Este plugin leva a geração de vídeo com IA para os fluxos de trabalho (workfl
 
 A [loopling](https://loopling.ai) é uma API de vídeo: uma chave e um saldo para vários modelos de vídeo, cada um com o seu preço por segundo de vídeo.
 
-A tabela mostra os modelos de vídeo disponíveis em 24 de dezembro de 2026, com a duração máxima de um clipe e quantas imagens de referência cada um aceita. **Listar modelos de vídeo** mostra a lista atual com os preços; em https://loopling.ai/developers/pricing, você vê os preços mesmo sem uma chave.
+A tabela mostra os modelos de vídeo disponíveis em 24 de dezembro de 2026, com a duração máxima de um clipe e quantas imagens de referência cada um aceita. **Listar modelos de vídeo** mostra a lista atual com os preços; em https://loopling.ai/developers/pricing?lang=pt-BR, você vê os preços mesmo sem uma chave.
 
 | Modelo e ID | Resoluções | Duração máxima | Imagens de referência |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Em versões do Dify anteriores à 1.18, algumas telas mostram os textos do plugi
 
 ## Configuração
 
-1. Abra https://loopling.ai/developers?src=dify e clique em **Get API key** (a página está em inglês). Entre na sua conta, adicione saldo e crie uma chave (`lpl_…`). Ela é mostrada uma única vez.
+1. Abra https://loopling.ai/developers?src=dify&lang=pt-BR e clique em **Obter chave de API** (algumas telas estão em inglês). Entre na sua conta, adicione saldo e crie uma chave (`lpl_…`). Ela é mostrada uma única vez.
 2. No Dify, abra **Integrações → Ferramentas → loopling** (**Ferramentas → loopling** antes do Dify 1.15), clique em **Configuração de Autorização de Chave da API** e cole a chave. O Dify guarda a chave como segredo; antes de salvar, o plugin confere com a loopling se ela é válida.
 
 ## Uso
@@ -67,7 +67,7 @@ Adicione **Gerar clipe de vídeo** e passe um prompt para ele. O modelo, a resol
 Adicione **Gerar clipe de vídeo** e **Obter clipe de vídeo**. O agente escreve o prompt e pode repassar o link https de uma imagem. O modelo, a resolução, a duração e o som são definidos nas configurações da ferramenta.
 
 - **Modelo.** Um nó Agent lista os modelos sem preços. Um app de agente não mostra a lista: digite um ID da tabela acima em **ID do modelo** ou deixe em branco para usar o HappyWan.
-- **Preço.** Um app de agente criado no Estúdio mantém as suas configurações. Já um nó Agent e um agente da página **Agents** do Dify não as mantêm: se o modelo do agente enviar outro modelo de vídeo, outra resolução ou outra duração (por exemplo, porque um usuário pediu), o Dify usa esse valor. Cada clipe que um usuário pede é pago com o seu saldo, inclusive em um app de agente. Antes de abrir qualquer app para outras pessoas, defina um limite de gastos para a chave dele em https://loopling.ai/developers/keys.
+- **Preço.** Um app de agente criado no Estúdio mantém as suas configurações. Já um nó Agent e um agente da página **Agents** do Dify não as mantêm: se o modelo do agente enviar outro modelo de vídeo, outra resolução ou outra duração (por exemplo, porque um usuário pediu), o Dify usa esse valor. Cada clipe que um usuário pede é pago com o seu saldo, inclusive em um app de agente. Antes de abrir qualquer app para outras pessoas, defina um limite de gastos para a chave dele em https://loopling.ai/developers/keys?lang=pt-BR.
 - **Imagens.** Uma imagem enviada no chat não chega às ferramentas de um app de agente. Para usar imagens enviadas, monte um fluxo de trabalho ou um fluxo de bate-papo.
 - **O clipe.** Todo agente recebe o link do clipe. A partir do Dify 1.15, um app de agente criado no Estúdio também mostra o clipe como arquivo de vídeo. Um nó Agent recebe só o link, nunca um arquivo.
 - **Tempo.** Por padrão, um Dify auto-hospedado dá 10 minutos a um nó Agent para a execução inteira do agente. Por isso, cada chamada ali espera no máximo 4 minutos, e **Obter clipe de vídeo** deixa de esperar quando já se passaram 8 minutos desde o pedido do clipe. Além disso, por padrão, um nó Agent termina depois de 3 rodadas, exatamente o necessário para um clipe: gerar, obter e responder. Se o agente também tiver outras ferramentas, aumente **Maximum Iterations**. Se uma execução puder gerar vários clipes, escolha "Não esperar" em **Esperar pelo clipe** nas duas ferramentas: a execução termina com os IDs dos clipes, e uma execução posterior pode buscar os clipes.
@@ -78,7 +78,7 @@ Adicione **Gerar clipe de vídeo** e **Obter clipe de vídeo**. O agente escreve
 - Uma resolução, duração, proporção ou quantidade de imagens que o modelo não aceita é recusada antes de qualquer envio.
 - **Tentar novamente em caso de falha** pode ficar ativado. Quando **Gerar clipe de vídeo** falha, nada foi cobrado: o pedido foi recusado, uma imagem não pôde ser lida ou enviada, não houve conexão com a loopling ou a própria geração do clipe falhou.
 - Há uma exceção: o próprio Dify pode fazer o nó falhar depois que a loopling aceitou o clipe, por exemplo quando o disco do Dify está cheio ou quando o limite de tempo dele para uma chamada de plugin é menor que a espera. Nesse caso, uma nova tentativa gera um segundo clipe, que também é cobrado.
-- Parar uma execução no Dify não interrompe um clipe que a loopling já aceitou: ele é gerado e cobrado mesmo assim. Você encontra os seus clipes em https://loopling.ai/developers/usage.
+- Parar uma execução no Dify não interrompe um clipe que a loopling já aceitou: ele é gerado e cobrado mesmo assim. Você encontra os seus clipes em https://loopling.ai/developers/usage?lang=pt-BR.
 
 ## Conexão
 
