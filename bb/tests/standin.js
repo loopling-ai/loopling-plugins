@@ -104,7 +104,8 @@ export class StandIn {
       charged: clips.filter((clip) => this.#view(clip).status === 'succeeded').length,
       uploads: of('upload').length,
       reads: of('read').length,
-      cancels: of('cancel').length,
+      // Of its own clips: a cancel from the test before may still be on its way.
+      cancels: of('cancel').filter((entry) => this.clips.has(entry.id)).length,
       downloads: of('download').length,
       accounts: of('me').length,
       keyAtFiles: this.log.some((entry) => entry.what === 'download' && entry.key),

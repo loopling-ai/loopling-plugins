@@ -6,7 +6,7 @@
 
 ![在 dsh 对话里生成的视频，直接在回答下方播放](screenshots/clip.png)
 
-[loopling](https://loopling.ai/developers) 通过 API 用文字和图片生成视频，用多少付多少。视频在你自己的 loopling 账户上生成，费用从这个账户的余额里扣除。这个插件同样由 loopling 制作。
+[loopling](https://loopling.ai/developers?lang=zh) 通过 API 用文字和图片生成视频，用多少付多少。视频在你自己的 loopling 账户上生成，费用从这个账户的余额里扣除。这个插件同样由 loopling 制作。
 
 ## 设置
 
@@ -17,7 +17,7 @@
    ```
 
    也可以在 dsh 的网页上操作：打开 **插件 → 添加插件**，填入 `github:loopling-ai/loopling-plugins#path:/dsh`，点击 **安装**，再点击 **立即启用**。两种方式都需要电脑上装有 [pnpm](https://pnpm.io/zh/installation)，都不需要重启。
-2. 在 https://loopling.ai/developers/keys 创建 API 密钥。首次充值后才能创建，也可以在那里给它设一个消费上限。
+2. 在 https://loopling.ai/developers/keys?lang=zh 创建 API 密钥。首次充值后才能创建，也可以在那里给它设一个消费上限。
 3. 在 dsh 里打开 **插件 → loopling**，填入密钥并点击 **保存**。页面会马上告诉你密钥是否可用、账户还有多少余额。
 
 也可以把密钥放在环境变量 `LOOPLING_API_KEY` 里。
@@ -38,7 +38,7 @@
 
 ## 费用
 
-一段视频的费用等于秒数乘以该模型在该分辨率下的每秒单价。插件每次都从 loopling 读取价格。还没有密钥时，也可以问一句“有哪些视频模型，各要多少钱？”，或者看 https://loopling.ai/developers/pricing 。
+一段视频的费用等于秒数乘以该模型在该分辨率下的每秒单价。插件每次都从 loopling 读取价格。还没有密钥时，也可以问一句“有哪些视频模型，各要多少钱？”，或者看 https://loopling.ai/developers/pricing?lang=zh 。
 
 每段视频生成之前，dsh 都会问你一次，写明美元价格、模型、时长和分辨率。你同意之后，提示词和图片才会发给 loopling。没有任何设置能关掉这个提问，在完全访问模式下也一样会问。如果 dsh 没办法把这个提问显示给你，比如在通过 ACP 运行 dsh 的编辑器里，就不会生成视频，智能体也会被告知原因。
 
@@ -55,7 +55,7 @@
 - **loopling 拒绝了请求**（余额不足、密钥达到了自己的消费上限、同时生成的太多、提示词没有通过内容检查）：你会看到 loopling 的原话，不扣费。模型不支持的要求，在发送之前就会告诉你。
 - **视频还在生成，dsh 却关闭或崩溃了**：在同一个工作区的任意对话里问一句“我的视频好了吗？”，就会从原来的地方接着处理，不产生费用。
 - **请求没有得到明确答复**（连接断开，或者 dsh 恰好在那一刻被终止）：问一下这段视频。你同意价格后，同一个请求会带着同一个 `Idempotency-Key` 再发一次，所以同一段视频不会重复扣费。
-- **下载失败，或者你删掉了文件**：用这段视频的 id 问一下，就会重新保存；问一句“我的视频好了吗？”就能知道它的 id。loopling 会一直保留每段视频，直到你在 loopling 上删除它（[视频保留多久](https://loopling.ai/developers/docs/results#retention)）。
+- **下载失败，或者你删掉了文件**：用这段视频的 id 问一下，就会重新保存；问一句“我的视频好了吗？”就能知道它的 id。loopling 会一直保留每段视频，直到你在 loopling 上删除它（[视频保留多久](https://loopling.ai/developers/docs/results?lang=zh#retention)）。
 
 ## 三个工具
 

@@ -85,6 +85,6 @@ test('names one address for its requests, and no price', () => {
   const all = sources.join('\n')
   assert.equal(all.match(/BASE = '/g)?.length, 1)
   assert.ok(all.includes("export const BASE = 'https://loopling.ai'\n"))
-  for (const [address] of all.matchAll(/https?:\/\/[^\s'"`)]+/g)) assert.match(address, /^https:\/\/loopling\.ai(\/developers\/(keys|pricing|billing|usage))?$/)
+  for (const [address] of all.matchAll(/https?:\/\/[^\s'"`)]+/g)) assert.match(address, /^https:\/\/loopling\.ai(\/developers\/(keys|pricing|billing|usage|\{page\}(\?lang=zh)?))?$/)
   assert.doesNotMatch(all, /\$\d/)
 })

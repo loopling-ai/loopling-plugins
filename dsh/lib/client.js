@@ -17,7 +17,6 @@ window.__ModuleLoader__.load({
     const NAME = 'dsh-plugin-loopling'
     /** This plugin's words, its settings and its data on a turn all go by this name. */
     const NS = 'loopling'
-    const PAGES = { keys: 'https://loopling.ai/developers/keys', prices: 'https://loopling.ai/developers/pricing', billing: 'https://loopling.ai/developers/billing' }
 
     const en = {
       sending: 'No clear answer from loopling yet',
@@ -46,6 +45,7 @@ window.__ModuleLoader__.load({
       keys: 'Keys',
       prices: 'Prices',
       billing: 'Top up',
+      site: 'https://loopling.ai/developers/{page}',
       model: 'Default model',
       modelHint: 'A clip is made with this model unless you ask for another one.',
       folder: 'Folder for clips',
@@ -87,6 +87,7 @@ window.__ModuleLoader__.load({
       keys: '密钥',
       prices: '价格',
       billing: '充值',
+      site: 'https://loopling.ai/developers/{page}?lang=zh',
       model: '默认模型',
       modelHint: '没有指定模型时，用它生成视频。',
       folder: '视频文件夹',
@@ -231,7 +232,7 @@ window.__ModuleLoader__.load({
             : t(account.state, { usd: dollars(account.usd ?? 0), why: account.why })
       return h('div', { className: 'loopling-account', 'data-bad': account?.state === 'refused' || undefined },
         h('span', { role: 'status' }, text),
-        h('p', null, ['keys', 'prices', 'billing'].map((page) => external(PAGES[page], t(page)))))
+        h('p', null, [['keys', 'keys'], ['prices', 'pricing'], ['billing', 'billing']].map(([word, page]) => external(t('site', { page }), t(word)))))
     }
 
     function Settings({ t, view, useLoopling, look, edit, resetField, save, discard }) {
