@@ -78,7 +78,7 @@ window.__ModuleLoader__.load({
       keyHint: '由 dsh 和其他凭据一起保管，不会出现在对话里。',
       keySaved: '已保存',
       keyNone: '未设置',
-      none: '每段视频先显示价格，你同意后才从你的 loopling 账户扣费。首次充值后即可创建密钥。',
+      none: '每段视频先显示价格，你同意后才从你的 loopling 账户扣费。首次充值后即可创建密钥；充值可用银行卡，在中国也可用支付宝或微信支付。',
       asking: '正在向 loopling 核对密钥…',
       works: '密钥可用，账户余额 {usd}。',
       empty: '密钥可用，但账户没有余额。请先充值，再生成视频。',

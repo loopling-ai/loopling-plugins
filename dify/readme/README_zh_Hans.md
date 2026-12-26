@@ -39,7 +39,7 @@
 
 ## 设置
 
-1. 打开 https://loopling.ai/developers?src=dify&lang=zh ，点 **获取 API 密钥**，登录、充值，然后创建一个密钥（`lpl_…`）。密钥只显示一次。
+1. 打开 https://loopling.ai/developers?src=dify&lang=zh ，点 **获取 API 密钥**，登录、充值，然后创建一个密钥（`lpl_…`）。充值可用银行卡，在中国也可用支付宝或微信支付。密钥只显示一次。
 2. 在 Dify 中打开 **集成 → 工具 → loopling**（Dify 1.15 之前是 **工具 → loopling**），点 **API Key 授权配置**，粘贴密钥。Dify 会把它作为机密信息保存；插件在保存前会先向 loopling 校验它。
 
 ## 使用

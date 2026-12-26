@@ -17,7 +17,7 @@
    ```
 
    也可以在 dsh 的网页上操作：打开 **插件 → 添加插件**，填入 `github:loopling-ai/loopling-plugins#path:/dsh`，点击 **安装**，再点击 **立即启用**。两种方式都需要电脑上装有 [pnpm](https://pnpm.io/zh/installation)，都不需要重启。
-2. 在 https://loopling.ai/developers/keys?lang=zh 创建 API 密钥。首次充值后才能创建，也可以在那里给它设一个消费上限。
+2. 在 https://loopling.ai/developers/keys?lang=zh 创建 API 密钥。首次充值后才能创建；充值可用银行卡，在中国也可用支付宝或微信支付。也可以在那里给密钥设一个消费上限。
 3. 在 dsh 里打开 **插件 → loopling**，填入密钥并点击 **保存**。页面会马上告诉你密钥是否可用、账户还有多少余额。
 
 也可以把密钥放在环境变量 `LOOPLING_API_KEY` 里。
