@@ -48,7 +48,6 @@ It is also in the [official MCP registry](https://registry.modelcontextprotocol.
 
 - Clips are paid from your prepaid clip balance, which you add to in your own browser. The smallest amount is $10. No tool can add money.
 - A quote holds for 30 minutes. The same quote never makes or charges a second clip.
-- Assistants can spend at most $50 a day on an account, counted from 00:00 UTC.
 
 ## What is sent
 
