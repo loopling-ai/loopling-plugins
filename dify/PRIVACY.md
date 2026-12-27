@@ -24,7 +24,7 @@ loopling receives the requests. To make a clip, loopling passes the prompt and p
 ## How long it is kept
 
 - **A clip's link** is signed and works for 7 days. Reading the clip again with "Get a video clip" gives a fresh link.
-- **Uploaded pictures** stay in your loopling account's files for 7 days after the last upload or the last clip that used them.
+- **Uploaded pictures** stay in your loopling account's files until you delete them. Once the account is full, the files used longest ago are deleted first.
 - **Clips** stay with your loopling account until you delete them, ask loopling to, or close the account.
 - **Request records**, including prompts and settings, stay with your account as the record of what you were billed.
 - **Request logs**, which can include short excerpts of what was sent, are kept as long as loopling needs them to run, protect and fix its service.
