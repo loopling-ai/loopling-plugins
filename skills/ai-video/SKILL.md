@@ -18,7 +18,7 @@ If a server named loopling is there but not signed in, go to the sign-in. If it 
 | App | You add it | The person signs in |
 | --- | --- | --- |
 | Claude Code | `claude mcp add --transport http --scope user loopling https://loopling.ai/mcp` | `claude mcp login loopling` in a terminal |
-| Codex | `codex mcp add loopling --url https://loopling.ai/mcp` | `codex mcp login loopling` in a terminal |
+| Codex | `codex mcp add loopling --url https://loopling.ai/mcp` | That line opens the browser itself. If the page was closed: `codex mcp login loopling` in a terminal |
 | Gemini CLI | `gemini mcp add --scope user --transport http loopling https://loopling.ai/mcp` | `/mcp auth loopling` in the chat |
 | Another app | Its settings for remote MCP servers | In the app |
 
