@@ -55,7 +55,7 @@ To cancel a clip, stop its background job; dsh asks you to press stop a second t
 - **loopling turns a request down** (no balance, a key at its spending limit, too many at once, a prompt its content check refuses): you see its own message, and nothing is charged. What a model does not take is said before anything is sent.
 - **dsh is closed or crashes while a clip is being made**: ask "Where is my clip?" in any conversation of the same workspace. It is picked up where it was, and that costs nothing.
 - **A request gets no clear answer**, because the connection broke or dsh was killed at that moment: ask for the clip. After your yes to its price, the same request goes out again under the same `Idempotency-Key`, so one clip is never charged twice.
-- **The download fails, or you deleted the file**: ask for the clip by its id, and it is saved again; "Where is my clip?" tells you the id. loopling keeps each clip until you delete it there ([how long clips are kept](https://loopling.ai/developers/docs/results#retention)).
+- **The download fails, or you deleted the file**: ask for the clip by its id, and it is saved again; "Where is my clip?" tells you the id. loopling keeps each clip until you delete it there ([how long clips are kept](https://loopling.ai/developers/docs/results#sec-retention)).
 
 ## The tools
 
