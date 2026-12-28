@@ -24,7 +24,7 @@ If a server named loopling is there but not signed in, go to the sign-in. If it 
 
 The sign-in is theirs, in their own browser: give them the command and wait. Run from your shell it can fail. Many apps show new tools only in a new session: if the tools are still missing after the sign-in, say so and ask for a restart.
 
-On a cloud machine that sign-in may not come back. Then the person makes an API key at https://loopling.ai/developers/keys and puts it in `LOOPLING_API_KEY` there; never ask for it in the chat. Claude Code takes `--header "Authorization: Bearer $LOOPLING_API_KEY"` on the line above, Codex `--bearer-token-env-var LOOPLING_API_KEY`.
+On a cloud machine that sign-in may not come back. Then the person makes an API key at https://loopling.ai/developers/keys and puts it in `LOOPLING_API_KEY` there, where every new session finds it; never ask for it in the chat. In Claude Code run `claude mcp remove loopling`, then the line above with `--header 'Authorization: Bearer ${LOOPLING_API_KEY}'` at its end, in single quotes. In Codex run the line above with `--bearer-token-env-var LOOPLING_API_KEY`.
 
 If the app takes no remote MCP server, or the person wants code, follow [references/api.md](references/api.md) instead of the steps below.
 
