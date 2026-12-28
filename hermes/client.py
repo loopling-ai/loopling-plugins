@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import base64
 import logging
 import time
 import uuid
 from datetime import datetime
-from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
@@ -37,8 +35,12 @@ class NoAnswer(Exception):
     """No final answer: a lost connection, a gateway's page, or a 409 or 500. The request may have been accepted."""
 
 
+class NotUploaded(Exception):
+    """An input image did not reach loopling, so this call asked for no video."""
+
+
 class Stopped(Exception):
-    """The user, or Hermes's time limit for one tool call, ended the wait."""
+    """The user, or Hermes's time limit for one tool call, ended the call."""
 
 
 def sentence(message: str) -> str:
@@ -82,30 +84,25 @@ class Client:
         self._services = services
         self._auth = {"Authorization": f"Bearer {api_key}"}
 
-    def upload(self, image: str) -> str:
-        """What the API takes for an image: its web address, or the id of the uploaded file."""
-        if image.startswith(("http://", "https://")):
-            return image
-        if image.startswith("data:"):  # How Hermes hands over the user's local images.
-            data = base64.b64decode(image.partition(",")[2], validate=True)
-        else:
-            refusal = self._services.policy.check_read(image)
-            if refusal:
-                raise ValueError(refusal)
-            data = Path(image).read_bytes()
+    def upload(self, image: bytes) -> str:
+        """The id under which loopling takes this image as an input."""
+        pause(0)
         boundary = uuid.uuid4().hex
         head = (
             f"--{boundary}\r\n"
             'Content-Disposition: form-data; name="file"; filename="image"\r\n'
             "Content-Type: application/octet-stream\r\n\r\n"
         )
-        file = call(
-            self._services, "POST", "/files", timeout=120.0,
-            headers={**self._auth, "Content-Type": f"multipart/form-data; boundary={boundary}"},
-            content=head.encode() + data + f"\r\n--{boundary}--\r\n".encode(),
-        )
+        try:
+            file = call(
+                self._services, "POST", "/files", timeout=120.0,
+                headers={**self._auth, "Content-Type": f"multipart/form-data; boundary={boundary}"},
+                content=head.encode() + image + f"\r\n--{boundary}--\r\n".encode(),
+            )
+        except (NoAnswer, Refused) as exc:
+            raise NotUploaded(str(exc)) from exc
         if not isinstance(file.get("id"), str):
-            raise NoAnswer("no file id in the answer")
+            raise NotUploaded("no file id in the answer")
         return file["id"]
 
     def submit(self, body: dict[str, Any], key: str, *, repeated: bool) -> dict[str, Any]:

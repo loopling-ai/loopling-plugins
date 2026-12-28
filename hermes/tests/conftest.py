@@ -64,12 +64,13 @@ class Loopling:
 
     def __init__(self) -> None:
         self.models: object = {"object": "list", "data": []}
+        self.uploads: list[object] = []  # Answers to give instead of an id, one for each of the next uploads.
         self.submits: list[object] = [answer(202, QUEUED)]
         self.polls: list[object] = [answer(200, DONE)]
         self.downloads: list[object] = ["/cache/clip.mp4"]
         self.requests: list[SimpleNamespace] = []
         self.downloaded: list[str] = []
-        self.on_poll = lambda: None
+        self.on_upload = self.on_submit = self.on_poll = lambda: None
         self.api_key = KEY
 
     @staticmethod
@@ -87,8 +88,13 @@ class Loopling:
             return self.models if isinstance(self.models, HttpResponse) else answer(200, self.models)
         assert seen.headers["Authorization"] == f"Bearer {self.api_key}"
         if seen.path == "/files":
+            self.on_upload()
+            if self.uploads:
+                return self._next([self.uploads.pop(0)])
+            # A new id each time, also for the same image: the plugin must know an image by what is in it.
             return answer(201, {"id": f"file_{len(self.of('/files'))}", "object": "file", "kind": "image"})
         if seen.path == "/video/generations":
+            self.on_submit()
             return self._next(self.submits)
         assert (method, seen.path) == ("GET", "/video/generations/vgen_1")
         self.on_poll()

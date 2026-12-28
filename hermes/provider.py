@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+import base64
 import logging
+from pathlib import Path
 from typing import Any
 
 from hermes_sdk import Services
 from hermes_sdk.providers import VideoGenProvider, interrupted, video_error, video_result
 
 from .catalog import Catalog
-from .client import Client, NoAnswer, Refused, Stopped, sentence
-from .jobs import Job, Jobs
+from .client import Client, NoAnswer, NotUploaded, Refused, Stopped, pause, sentence
+from .jobs import Job, Jobs, fill
 
 logger = logging.getLogger(__name__)
 
@@ -59,8 +61,10 @@ class LooplingVideo(VideoGenProvider):
             "description_notes": [
                 "resolutions, aspect ratios and lengths differ by model: a call the configured model cannot take is refused "
                 "with the reason and is not charged",
-                "if a call times out or is stopped, call again with exactly the same arguments to collect the same video "
-                "instead of paying for a new one",
+                "if a call times out or is stopped, call again with exactly the same arguments, local images included, to "
+                "collect the same video instead of paying for a new one",
+                "until its video is delivered, the same arguments stand for that one video, also in two calls at once: for "
+                "another version, change the seed or the prompt",
             ],
         }
         if not models:  # The list could not be read: what nearly every model takes.
@@ -98,37 +102,39 @@ class LooplingVideo(VideoGenProvider):
         api_key = self._api_key()
         if not api_key:
             return failed(f"{KEY_NAME} is not set. Create a key at {KEYS_PAGE} and enter it in `hermes tools`.", "auth_required")
-        client = Client(self._services, api_key)
         try:
-            body = {
+            request = {
                 "model": model, "prompt": prompt, "duration": duration or DEFAULT_SECONDS, "resolution": resolution,
                 "aspect_ratio": aspect_ratio, "generate_audio": audio, "seed": seed,
-                "first_frame_url": client.upload(image_url) if image_url else None,
-                "last_frame_url": client.upload(end_image_url) if end_image_url else None,
-                "reference_image_urls": [client.upload(image) for image in reference_image_urls or []] or None,
+                "first_frame_url": self._read(image_url) if image_url else None,
+                "last_frame_url": self._read(end_image_url) if end_image_url else None,
+                "reference_image_urls": [self._read(image) for image in reference_image_urls or []] or None,
                 "metadata": {"client": "hermes-agent"},
             }
         except (OSError, ValueError) as exc:
             return failed(f"An input image could not be read: {exc}", "invalid_request")
-        except (Refused, NoAnswer) as exc:
-            return failed(f"An input image could not be uploaded, so no video was requested: {exc}", "api_error")
-        body = {name: value for name, value in body.items() if value is not None}
+        request = {name: value for name, value in request.items() if value is not None}
 
-        with self._jobs.claim(api_key, body) as job:
+        with self._jobs.follow(api_key, request) as job:
             try:
-                answer = self._finish(client, body, job)
+                answer = self._finish(Client(self._services, api_key), request, job)
             except Stopped:
+                if not job.sent:
+                    return failed("Stopped before the video was requested.", "interrupted")
                 return failed(f"Stopped before the video was ready. {AGAIN}", "interrupted", job_id=job.id)
+            except NotUploaded as exc:
+                return failed(f"An input image could not be uploaded, so this call requested no video: {exc}", "api_error")
             except NoAnswer as exc:
                 return failed(
                     f"loopling gave no clear answer ({exc}), so the video may still be made. {AGAIN}", "timeout", job_id=job.id
                 )
             except Refused as exc:
-                if (exc.settled and not job.id) or exc.code == "generation_not_found":
+                if exc.code == "generation_not_found":
                     job.forget()
-                    return failed(str(exc), "api_error")
-                accepted = "It accepted this video earlier" if job.id else "An earlier attempt at this video got no answer"
-                return failed(f"{exc} {accepted}, so the video may still be made. {AGAIN}", "api_error", job_id=job.id)
+                elif job.sent:
+                    accepted = "It accepted this video earlier" if job.id else "An earlier attempt at this video got no answer"
+                    return failed(f"{exc} {accepted}, so the video may still be made. {AGAIN}", "api_error", job_id=job.id)
+                return failed(str(exc), "api_error")
 
             facts = {"job_id": job.id, "seed": answer.get("seed")}
             if answer.get("usd_payg_charged") is not None:  # Only what loopling says it charged, never a guess.
@@ -156,12 +162,36 @@ class LooplingVideo(VideoGenProvider):
                 extra={**facts, "resolution": video.get("resolution") or resolution},
             )
 
+    def _read(self, image: str) -> str | bytes:
+        """An input image: its address when it is on the web, else what is in it."""
+        if image.startswith(("http://", "https://")):
+            return image
+        if image.startswith("data:"):  # How Hermes hands over the user's local images.
+            return base64.b64decode(image.partition(",")[2], validate=True)
+        refusal = self._services.policy.check_read(image)
+        if refusal:
+            raise ValueError(refusal)
+        return Path(image).read_bytes()
+
     @staticmethod
-    def _finish(client: Client, body: dict[str, Any], job: Job) -> dict[str, Any]:
-        """The final state of this generation, submitting it only if no earlier call already did."""
-        if job.id:
-            return client.wait(job.id)
-        job.keep()  # Before the request leaves: whatever happens next, the same request finds the same key.
-        accepted = client.submit(body, job.key, repeated=job.known)
-        job.keep(accepted["id"])
-        return client.wait(accepted["id"], accepted)
+    def _finish(client: Client, request: dict[str, Any], job: Job) -> dict[str, Any]:
+        """The final state of this generation, asking for it only if no earlier call already did."""
+        accepted = None
+        with job.turn():
+            if not job.id:
+                body = fill(request, lambda image: job.file_id(image, client.upload))
+                pause(0)  # Stopped during the uploads: then no video is asked for.
+                earlier = job.sent
+                job.keep()  # Before the request leaves: whatever happens next, the same request finds the same key.
+                try:
+                    accepted = client.submit(body, job.key, repeated=earlier)
+                except Refused as exc:
+                    if exc.settled:
+                        job.sent = False
+                        job.forget()
+                    elif exc.code == "file_not_found":  # Deleted since. The next call uploads them again, for the same key.
+                        job.files.clear()
+                        job.keep()
+                    raise
+                job.keep(accepted["id"])
+        return client.wait(job.id, accepted)
