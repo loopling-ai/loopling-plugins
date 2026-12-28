@@ -27,6 +27,7 @@ These have loopling in them: no plugin, no address to type, only your [API key](
 | --- | --- |
 | [AI Art Engine](https://github.com/Justin-sky/ai-art-engine), from 9.2.0 on | In **Settings > Models** add **loopling**, paste your key, press **Fetch models**, and tick the ones you want |
 | [Novanova Studio](https://github.com/Swayingleaves/novanova-studio), from 1.2.3 on | [A channel](https://loopling.ai/developers/docs/apps#sec-novanova-studio) |
+| [Timeline Studio](https://github.com/MartinDelophy/ai-video-editor), the editor at [video-editor.ai-creator.top](https://video-editor.ai-creator.top) | Open **Plugins > loopling**, paste your key and press **Connect loopling** |
 | [3AGameFactory](https://github.com/OpenDCAI/GameFactory-3A), for a game's CG video | `LOOPLING_API_KEY`, and [`--backend loopling`](https://github.com/OpenDCAI/GameFactory-3A/blob/main/agent_skills/asset_qa/cg_video/SKILL.md#loopling-cloud-api) |
 
 ## No plugin needed
