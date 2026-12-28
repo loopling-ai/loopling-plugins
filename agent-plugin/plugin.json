@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loopling",
+  "version": "0.1.0",
+  "description": "AI video in chat, on your loopling account: clips with Seedance, Kling, HappyWan, MAGI-2 and more, images, and finished films from a script. The exact price comes first.",
+  "author": {
+    "name": "loopling",
+    "url": "https://loopling.ai"
+  },
+  "homepage": "https://loopling.ai/mcp",
+  "repository": "https://github.com/loopling-ai/loopling-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ai video",
+    "text to video",
+    "image to video",
+    "seedance",
+    "kling",
+    "happywan",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "loopling": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
