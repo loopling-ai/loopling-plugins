@@ -1,6 +1,6 @@
 manifest_version: 2
 name: hermes-loopling
-version: 0.1.1
+version: 0.1.2
 description: "loopling video generation backend (video_gen.provider: loopling): text-to-video, image-to-video and reference images. Each generation is billed to the loopling account that owns the key."
 author: loopling
 license: MIT

@@ -63,8 +63,10 @@ class LooplingVideo(VideoGenProvider):
                 "with the reason and is not charged",
                 "if a call times out or is stopped, call again with exactly the same arguments, local images included, to "
                 "collect the same video instead of paying for a new one",
-                "until its video is delivered, the same arguments stand for that one video, also in two calls at once: for "
-                "another version, change the seed or the prompt",
+                "until its video is delivered, the same arguments stand for that one video: for another version, change the "
+                "seed or the prompt",
+                "never make the same call from two Hermes processes at the same moment: each starts a video of its own, and "
+                "both are charged",
             ],
         }
         if not models:  # The list could not be read: what nearly every model takes.
