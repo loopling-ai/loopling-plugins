@@ -27,6 +27,12 @@ In Claude Code:
 claude mcp add --transport http loopling https://loopling.ai/mcp
 ```
 
+On a cloud machine the browser sign-in may not get back to your app. Connect with an [API key](https://loopling.ai/developers/keys) instead, sent as `Authorization: Bearer lpl_…`. In Claude Code, with the key in `LOOPLING_API_KEY`:
+
+```sh
+claude mcp add --transport http loopling https://loopling.ai/mcp --header "Authorization: Bearer $LOOPLING_API_KEY"
+```
+
 It is also in the [official MCP registry](https://registry.modelcontextprotocol.io) as `ai.loopling/ai-video-generator`.
 
 ## Tools
