@@ -33,10 +33,10 @@ It is also in the [official MCP registry](https://registry.modelcontextprotocol.
 
 | Tool | What it does | What it costs |
 | --- | --- | --- |
-| `clip_models` | Lists the video models, their limits and their prices | Nothing |
-| `clip_quote` | Prices one clip exactly | Nothing |
-| `clip_make` | Makes the clip you agreed to | At most the quoted price, and only if the clip is made |
-| `clip_get` | Reads a clip: its state, then its link | Nothing |
+| `clip_models` | Lists the models for clips and images, their limits and their prices | Nothing |
+| `clip_quote` | Prices one clip or image exactly | Nothing |
+| `clip_make` | Makes the clip or image you agreed to | At most the quoted price, and only if it is made |
+| `clip_get` | Reads a clip or image: its state, then its link | Nothing |
 | `write_script` | Writes a film's script and its exact price | Nothing |
 | `show_film` | Shows the script, how the filming is going, then the film | Nothing |
 | `change_film` | Takes your notes on a script or on a finished film | Nothing. A re-shoot has a price of its own, and waits for your yes to it |
@@ -44,15 +44,17 @@ It is also in the [official MCP registry](https://registry.modelcontextprotocol.
 | `cancel_film` | Stops a film | Only the seconds already filmed |
 | `list_films` | Lists your films and where each one stands | Nothing |
 | `exports` | Takes files out of a finished film | Nothing |
+| `show_community` | Shows which of your films are on [loopling Community](https://loopling.ai/community), and what people read beside each | Nothing |
+| `post_film` | Posts a finished film there when you ask for it, where anybody can watch it and read how it was made, or takes it down | Nothing |
 | `check_balance` | Shows what you can spend on a film | Nothing |
 | `attach` | Hands over a picture | Nothing |
 
-**`clip_make` and `start_filming` are the two tools that spend.** The server tells the assistant to ask you first, but only your app can enforce that: if it can ask before a tool runs, turn that on for both.
+**`clip_make` and `start_filming` spend, and `post_film` makes a film public.** The server tells the assistant to ask you first, but only your app can enforce that: if it can ask before a tool runs, turn that on for all three.
 
 ## Paying
 
-- Clips and films are paid from your loopling balance, films from your loopling 1.1 credit first. You add to the balance in your own browser, from $10. No tool can add money.
-- A quote for a clip holds for 30 minutes. The same quote never makes or charges a second clip, and the same yes never starts or charges a second film.
+- Clips, images and films are paid from your loopling balance, films from your loopling 1.1 credit first. You add to the balance in your own browser, from $10. No tool can add money.
+- A quote for a clip or an image holds for 30 minutes. The same quote never makes or charges a second one, and the same yes never starts or charges a second film.
 
 ## What is sent
 
