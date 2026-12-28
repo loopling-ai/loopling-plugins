@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "loopling",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AI video in chat, on your loopling account: clips with Seedance, Kling, HappyWan, MAGI-2 and more, images, and finished films from a script. The exact price comes first.",
   "author": {
     "name": "loopling",
