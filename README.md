@@ -19,6 +19,16 @@
 
 What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 
+## Already in the app
+
+These have loopling in them: no plugin, no address to type, only your [API key](https://loopling.ai/developers/keys).
+
+| For | Where |
+| --- | --- |
+| [AI Art Engine](https://github.com/Justin-sky/ai-art-engine), from 9.2.0 on | In **Settings > Models** add **loopling**, paste your key, press **Fetch models**, and tick the ones you want |
+| [Novanova Studio](https://github.com/Swayingleaves/novanova-studio), from 1.2.3 on | [A channel](https://loopling.ai/developers/docs/apps#sec-novanova-studio) |
+| [3AGameFactory](https://github.com/OpenDCAI/GameFactory-3A), for a game's CG video | `LOOPLING_API_KEY`, and [`--backend loopling`](https://github.com/OpenDCAI/GameFactory-3A/blob/main/agent_skills/asset_qa/cg_video/SKILL.md#loopling-cloud-api) |
+
 ## No plugin needed
 
 These take our address and a key. Each app's steps say what to type where, and we made a clip with them before we wrote them down:
@@ -54,7 +64,6 @@ These take our address and a key. Each app's steps say what to type where, and w
 | [open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas) | [AI video in open-ai-canvas](https://loopling.ai/developers/docs/apps#sec-open-ai-canvas) |
 | [AI Fusion Video](https://github.com/Stonewuu/ai-fusion-video) | [AI video in AI Fusion Video](https://loopling.ai/developers/docs/apps#sec-ai-fusion-video) |
 | [ClipForge](https://github.com/xixihhhh/clipforge) | [AI video in ClipForge](https://loopling.ai/developers/docs/apps#sec-clipforge) |
-| [Novanova Studio](https://github.com/Swayingleaves/novanova-studio) | [AI video in Novanova Studio](https://loopling.ai/developers/docs/apps#sec-novanova-studio) |
 | [NextCreator](https://github.com/MoonWeSif/NextCreator) | [AI video in NextCreator](https://loopling.ai/developers/docs/apps#sec-nextcreator) |
 | Code written for the Sora API | [A Sora API alternative](https://loopling.ai/developers/docs/sora-alternative), or have your assistant move it: [`sora-api-migration`](#without-an-account) |
 | Any app, gateway or script made for the Seedance API | [Our address, your key, and the model names it already has](https://loopling.ai/developers/docs/seedance-format) |
