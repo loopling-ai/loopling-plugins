@@ -4,7 +4,7 @@
 
 [loopling](https://loopling.ai) 是一个视频 API：一个密钥、一份余额，就能用多个视频模型，每个模型按视频的秒数计价。
 
-2026 年 12 月 24 日的视频模型如下。**列出视频模型** 会给出当前的列表和价格；没有密钥也能在 https://loopling.ai/developers/pricing?lang=zh 看到价格。
+2026 年 12 月 29 日的视频模型如下。**列出视频模型** 会给出当前的列表和价格；没有密钥也能在 https://loopling.ai/developers/pricing?lang=zh 看到价格。
 
 | 模型和 id | 分辨率 | 最长时长 | 参考图片 |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@
 | Seedance 2.5 `seedance-2.5` | 480p, 720p, 1080p, 4k | 30 秒 | 30 张 |
 | Seedance 2.5 Flash `seedance-2.5-flash` | 480p, 720p | 30 秒 | 10 张 |
 | HappyWan `happywan` | 480p, 720p, 1080p | 45 秒 | 50 张 |
+| MAGI-2.5 `magi-2.5` | 1080p | 30 秒 | 50 张 |
 | MAGI-2 `magi-2` | 1080p | 30 秒 | 10 张 |
 | 可灵 Kling 4.5 `kling-4.5` | 480p, 1080p | 45 秒 | 不支持 |
 | 可灵 Kling 4.0 `kling-4.0` | 720p, 1080p | 30 秒 | 10 张 |
@@ -23,7 +24,7 @@
 | Seedance 2.0 `seedance-2.0` | 480p, 720p, 1080p, 4k | 15 秒 | 9 张 |
 | Seedance 2.0 Fast `seedance-2.0-fast` | 480p, 720p | 15 秒 | 9 张 |
 
-除 MAGI-2 外，表里的模型也都可以从首帧开始生成。
+除 MAGI-2.5 和 MAGI-2 外，表里的模型也都可以从首帧开始生成。
 
 **从 Sora 2 迁移？** OpenAI 已于 2026 年 9 月 24 日关闭 Videos API。原来调用它的工作流，可以改用 **生成视频片段**：`size` 对应 **分辨率** 和 **画面比例**（`1280x720` 即 720p、16:9，`720x1280` 即 720p、9:16），`seconds` 对应 **时长（秒）**，`input_reference` 对应 **首帧**。
 

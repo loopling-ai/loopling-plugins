@@ -217,6 +217,12 @@ parameters:
           zh_Hans: HappyWan
           ja_JP: HappyWan
           pt_BR: HappyWan
+      - value: magi-2.5
+        label:
+          en_US: MAGI-2.5
+          zh_Hans: MAGI-2.5
+          ja_JP: MAGI-2.5
+          pt_BR: MAGI-2.5
       - value: magi-2
         label:
           en_US: MAGI-2

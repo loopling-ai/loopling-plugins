@@ -6,7 +6,7 @@ This guide in other languages: [Simplified Chinese](https://github.com/loopling-
 
 loopling (https://loopling.ai) is a video API: one key and one balance for several video models, each priced per second of video.
 
-The video models on 24 December 2026, with the longest clip each one makes and how many reference pictures it takes. **List video models** shows the current list with prices; https://loopling.ai/developers/pricing shows the prices without a key.
+The video models on 29 December 2026, with the longest clip each one makes and how many reference pictures it takes. **List video models** shows the current list with prices; https://loopling.ai/developers/pricing shows the prices without a key.
 
 | Model and id | Resolutions | Longest | References |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ The video models on 24 December 2026, with the longest clip each one makes and h
 | Seedance 2.5 `seedance-2.5` | 480p, 720p, 1080p, 4k | 30 s | 30 |
 | Seedance 2.5 Flash `seedance-2.5-flash` | 480p, 720p | 30 s | 10 |
 | HappyWan `happywan` | 480p, 720p, 1080p | 45 s | 50 |
+| MAGI-2.5 `magi-2.5` | 1080p | 30 s | 50 |
 | MAGI-2 `magi-2` | 1080p | 30 s | 10 |
 | Kling 4.5 `kling-4.5` | 480p, 1080p | 45 s | none |
 | Kling 4.0 `kling-4.0` | 720p, 1080p | 30 s | 10 |
@@ -25,7 +26,7 @@ The video models on 24 December 2026, with the longest clip each one makes and h
 | Seedance 2.0 `seedance-2.0` | 480p, 720p, 1080p, 4k | 15 s | 9 |
 | Seedance 2.0 Fast `seedance-2.0-fast` | 480p, 720p | 15 s | 9 |
 
-Every model here but MAGI-2 can also start from a first frame.
+Every model here but MAGI-2.5 and MAGI-2 can also start from a first frame.
 
 **Moving from Sora 2?** OpenAI closed its Videos API on September 24, 2026. A workflow that called it can call **Make a video clip** instead: `size` becomes **Resolution** and **Aspect ratio** (`1280x720` is 720p and 16:9, `720x1280` is 720p and 9:16), `seconds` becomes **Length (seconds)**, and `input_reference` becomes **First frame**.
 

@@ -4,7 +4,7 @@ Este plugin leva a geração de vídeo com IA para os fluxos de trabalho (workfl
 
 A [loopling](https://loopling.ai) é uma API de vídeo: uma chave e um saldo para vários modelos de vídeo, cada um com o seu preço por segundo de vídeo.
 
-A tabela mostra os modelos de vídeo disponíveis em 24 de dezembro de 2026, com a duração máxima de um clipe e quantas imagens de referência cada um aceita. **Listar modelos de vídeo** mostra a lista atual com os preços; em https://loopling.ai/developers/pricing?lang=pt-BR, você vê os preços mesmo sem uma chave.
+A tabela mostra os modelos de vídeo disponíveis em 29 de dezembro de 2026, com a duração máxima de um clipe e quantas imagens de referência cada um aceita. **Listar modelos de vídeo** mostra a lista atual com os preços; em https://loopling.ai/developers/pricing?lang=pt-BR, você vê os preços mesmo sem uma chave.
 
 | Modelo e ID | Resoluções | Duração máxima | Imagens de referência |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ A tabela mostra os modelos de vídeo disponíveis em 24 de dezembro de 2026, com
 | Seedance 2.5 `seedance-2.5` | 480p, 720p, 1080p, 4k | 30 s | 30 |
 | Seedance 2.5 Flash `seedance-2.5-flash` | 480p, 720p | 30 s | 10 |
 | HappyWan `happywan` | 480p, 720p, 1080p | 45 s | 50 |
+| MAGI-2.5 `magi-2.5` | 1080p | 30 s | 50 |
 | MAGI-2 `magi-2` | 1080p | 30 s | 10 |
 | Kling 4.5 `kling-4.5` | 480p, 1080p | 45 s | nenhuma |
 | Kling 4.0 `kling-4.0` | 720p, 1080p | 30 s | 10 |
@@ -23,7 +24,7 @@ A tabela mostra os modelos de vídeo disponíveis em 24 de dezembro de 2026, com
 | Seedance 2.0 `seedance-2.0` | 480p, 720p, 1080p, 4k | 15 s | 9 |
 | Seedance 2.0 Fast `seedance-2.0-fast` | 480p, 720p | 15 s | 9 |
 
-Todos os modelos da tabela, menos o MAGI-2, também podem partir de um quadro inicial.
+Todos os modelos da tabela, menos o MAGI-2.5 e o MAGI-2, também podem partir de um quadro inicial.
 
 **Está migrando do Sora 2?** A OpenAI encerrou a Videos API em 24 de setembro de 2026. Um fluxo de trabalho que chamava essa API pode usar **Gerar clipe de vídeo** no lugar dela: `size` vira **Resolução** e **Proporção** (`1280x720` é 720p e 16:9, `720x1280` é 720p e 9:16), `seconds` vira **Duração (segundos)** e `input_reference` vira **Quadro inicial**.
 
