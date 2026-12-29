@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | [Claude Code](https://claude.com/claude-code) | The [MCP server](mcp/README.md) and the [`ai-video`](skills/ai-video/SKILL.md) skill | `claude plugin marketplace add loopling-ai/loopling-plugins && claude plugin install loopling@loopling` | In the browser |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | The MCP server and the skill | `gemini extensions install https://github.com/loopling-ai/loopling-plugins` | In the browser |
+| [Google Antigravity](https://antigravity.google) | [The MCP server and a skill for films](antigravity/README.md): short dramas, ads, trailers, and clips, with the price before each | `agy plugin install https://github.com/loopling-ai/loopling-plugins/tree/main/antigravity` | In the browser |
 | [Orca](https://github.com/stablyai/orca) | The MCP server | **Open in Orca** on [its plugin page](https://orca.dev/plugins/loopling-ai/loopling-plugins) | In the browser |
 | Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add https://loopling.ai` | In the browser, or API key |
 | Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser, or API key |
