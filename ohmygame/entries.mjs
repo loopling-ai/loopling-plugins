@@ -25,8 +25,8 @@ const IMAGE_TYPES = [[/\.png$/i, "image/png"], [/\.jpe?g$/i, "image/jpeg"], [/\.
 const SHAPES = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"];
 const ADAPTIVE = [...SHAPES, "adaptive"];
 /**
- * What `GET /v1/models` listed as available on 2026-12-23, in its order. `frames`: 1 takes a first frame, 2 a last one
- * too, 0 none. `references`: how many pictures it can keep the look of.
+ * What `GET /v1/models` listed as available on 2026-12-23, in its order, and MAGI-2.5 of 2026-12-29 beside MAGI-2.
+ * `frames`: 1 takes a first frame, 2 a last one too, 0 none. `references`: how many pictures it can keep the look of.
  */
 const MODELS = {
   "pixverse-v7": { title: "PixVerse V7", resolutions: ["480p", "720p", "1080p", "2K"], seconds: [4, 60], ratios: ["21:9", "16:9", "3:2", "4:3", "1:1", "3:4", "2:3", "9:16", "adaptive"], frames: 1, references: 30 },
@@ -38,6 +38,7 @@ const MODELS = {
   "kling-4.0": { title: "Kling 4.0", resolutions: ["720p", "1080p"], seconds: [4, 30], ratios: ["21:9", "16:9", "1:1", "9:16", "adaptive"], frames: 2, references: 10 },
   "seedance-2.0-mini": { title: "Seedance 2.0 Mini", resolutions: ["480p", "720p"], seconds: [4, 15], ratios: ADAPTIVE, frames: 2, references: 9 },
   happywan: { title: "HappyWan", resolutions: ["480p", "720p", "1080p"], seconds: [2, 45], ratios: ADAPTIVE, frames: 2, references: 50 },
+  "magi-2.5": { title: "MAGI-2.5", resolutions: ["1080p"], seconds: [4, 30], ratios: SHAPES, frames: 0, references: 50 },
   "magi-2": { title: "MAGI-2", resolutions: ["1080p"], seconds: [4, 30], ratios: SHAPES, frames: 0, references: 10 },
   "seedance-2.5-flash": { title: "Seedance 2.5 Flash", resolutions: ["480p", "720p"], seconds: [4, 30], ratios: ADAPTIVE, frames: 2, references: 10 },
   "seedance-2.5": { title: "Seedance 2.5", resolutions: ["480p", "720p", "1080p", "4K"], seconds: [4, 30], ratios: ADAPTIVE, frames: 2, references: 30 },
