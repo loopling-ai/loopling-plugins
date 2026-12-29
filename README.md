@@ -23,7 +23,7 @@ What the MCP server's tools do and cost is in [`mcp/README.md`](mcp/README.md).
 
 ## Already in the app
 
-These have loopling in them: no plugin, no address to type, only your [API key](https://loopling.ai/developers/keys).
+These have loopling in them: no plugin to install, only your [API key](https://loopling.ai/developers/keys).
 
 | For | Where |
 | --- | --- |
