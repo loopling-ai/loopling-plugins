@@ -2,12 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "loopling",
   "displayName": "loopling",
-  "version": "0.1.0",
-  "description": "Turns an idea or a script into a finished AI video: short drama episodes, ads, product films, trailers. Voices, music and edit included, price first.",
+  "version": "0.1.1",
+  "description": "Make finished videos in Antigravity: launch videos for what you build, ads and short drama episodes. Script, voices, music and edit included, price first.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
+    "Read this project's README and write a 30-second launch video for it. Show me the script and the price before you film anything.",
     "Write episode 1 of a vertical short drama: a night nurse inherits a hotel nobody ever leaves. 60 seconds. Show me the script and the price before you film anything.",
-    "Make a 15-second vertical ad for a small coffee roaster, with one line of voiceover. Show me the script and the price first.",
     "List the video models I can use here, with their prices. Don't make anything yet."
   ],
   "author": {
@@ -19,12 +19,14 @@
   "license": "MIT",
   "keywords": [
     "ai-video",
+    "launch-video",
     "short-drama",
+    "video-ads",
+    "product-video",
     "video-generation",
     "script-to-video",
     "text-to-video",
     "image-to-video",
-    "video-ads",
     "vertical-video",
     "seedance",
     "kling"

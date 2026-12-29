@@ -1,11 +1,12 @@
 ---
 name: ai-film
 description: >-
-  Make a finished AI video on the person's own loopling account: a short drama
-  episode, a video ad, a product film, a short film or a trailer, with script,
-  voices, music and edit, or one clip from a model such as Seedance or Kling.
-  Use when someone wants a video made from an idea, a script or pictures. Gives
-  the exact price and waits for a yes before anything is spent.
+  Make a finished AI video on the person's own loopling account: a launch video
+  for their project, a video ad, a short drama episode, a short film or a
+  trailer, with script, voices, music and edit, or one clip from a model such as
+  Seedance or Kling. Use when someone wants a video made from an idea, a script,
+  pictures or the project they have open. Gives the exact price and waits for a
+  yes before anything is spent.
 license: MIT
 ---
 
