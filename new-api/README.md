@@ -1,6 +1,6 @@
 # loopling for New API
 
-A task plugin that gives a [New API](https://github.com/QuantumNous/new-api) gateway the fourteen video models on [loopling](https://loopling.ai/developers?src=new-api). It is made by loopling. You bring your own loopling key, and your loopling account pays for each clip.
+A task plugin that gives a [New API](https://github.com/QuantumNous/new-api) gateway the fifteen video models on [loopling](https://loopling.ai/developers?src=new-api). It is made by loopling. You bring your own loopling key, and your loopling account pays for each clip.
 
 ## Install
 
@@ -16,6 +16,6 @@ If your gateway cannot reach that market, add this repository as a source:
 
 2. Save, choose loopling in the same menu, and press Install.
 
-Every request field: [English](plugins/tasks/samuelxiong630_loopling/1.0.0/README.md), [中文](plugins/tasks/samuelxiong630_loopling/1.0.0/README.zh-CN.md).
+Every request field: [English](plugins/tasks/samuelxiong630_loopling/1.1.0/README.md), [中文](plugins/tasks/samuelxiong630_loopling/1.1.0/README.zh-CN.md).
 
 Tested with New API v1.0.0-rc.53.

@@ -11,8 +11,8 @@
       },
       "website": "https://loopling.ai/developers?src=new-api",
       "description": {
-        "en": "loopling video generation from text, frames or references, on fourteen models",
-        "zh": "loopling 视频生成：文生视频、首尾帧、参考生视频，共十四个模型"
+        "en": "loopling video generation from text, frames or references, on fifteen models",
+        "zh": "loopling 视频生成：文生视频、首尾帧、参考生视频，共十五个模型"
       },
       "routes": [],
       "protocols": [
@@ -486,6 +486,7 @@
         },
         {
           "models": [
+            "magi-2.5",
             "magi-2"
           ],
           "schema": {
@@ -768,6 +769,7 @@
         "seedance-2.5",
         "seedance-2.5-flash",
         "happywan",
+        "magi-2.5",
         "magi-2",
         "kling-4.5",
         "kling-4.0",
@@ -781,8 +783,36 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "path": "plugins/tasks/samuelxiong630_loopling/1.1.0/plugin.js",
+          "sha256": "2459cfa73467a1571d2a11a35e57782c16c142b40c7cc3303f52ab88cc080ab5",
+          "minApiVersion": 1,
+          "kind": "task",
+          "baseUrl": "https://loopling.ai",
+          "readme": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.1.0/README.md",
+            "sha256": "ed0b04c394670e015ea414061dc96cc9cb29210f0d86604d435b89df45026e88",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.1.0/README.zh-CN.md",
+                "sha256": "bf70648e38cf0de05777613383f83777e8c2d6bd5f7682a033ed0595bf7110c9"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.1.0/CHANGELOG.md",
+            "sha256": "5b820d094345aff75b2bad1e4ce259c12b59ce4b33fb60430434a2b213df6fba",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.1.0/CHANGELOG.zh-CN.md",
+                "sha256": "97103a6348a6fbfdd6cc7ed05d1ad5764bcfa99da3dc9e37f772872bc4a89277"
+              }
+            }
+          }
+        },
         {
           "version": "1.0.0",
           "path": "plugins/tasks/samuelxiong630_loopling/1.0.0/plugin.js",
