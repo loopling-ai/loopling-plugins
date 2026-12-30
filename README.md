@@ -8,6 +8,7 @@
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | The MCP server and the skill | `gemini extensions install https://github.com/loopling-ai/loopling-plugins` | In the browser |
 | [Google Antigravity](https://antigravity.google) | [The MCP server and a skill for films](antigravity/README.md): short dramas, ads, trailers, and clips, with the price before each | `agy plugin install https://github.com/loopling-ai/loopling-plugins/tree/main/antigravity` | In the browser |
 | [Orca](https://github.com/stablyai/orca) | The MCP server | **Open in Orca** on [its plugin page](https://orca.dev/plugins/loopling-ai/loopling-plugins) | In the browser |
+| [DeepChat](https://github.com/ThinkInAIXYZ/deepchat), from 1.2.1 on | The MCP server, already in its list | Under **Plugins > MCP Settings** press **Open MCP settings**, turn on MCP and then **loopling**, and press **Authenticate** | In the browser |
 | Any agent that takes [skills](https://agentskills.io) | The skill, which adds the MCP server or uses the API | `npx skills add https://loopling.ai` | In the browser, or API key |
 | Any app that takes a remote MCP server | [Video clips and finished films](mcp/README.md), by asking for them | Add `https://loopling.ai/mcp` | In the browser, or API key |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | [A video backend](hermes/README.md) for its `video_generate` tool | `hermes plugins install hermes-loopling --enable` | API key |
