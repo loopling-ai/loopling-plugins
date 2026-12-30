@@ -3,8 +3,8 @@
   "manifestVersion": 2,
   "id": "loopling",
   "name": "loopling AI video",
-  "version": "1.0.6",
-  "description": "AI video generation: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2 and more, and finished films, on your own loopling account. Adds loopling's MCP server.",
+  "version": "1.0.7",
+  "description": "AI video generation: text to video and image to video with Seedance, Kling, HappyWan, MAGI-2.5 and more, and finished films, on your own loopling account. Adds loopling's MCP server.",
   "author": {
     "name": "loopling",
     "url": "https://loopling.ai"

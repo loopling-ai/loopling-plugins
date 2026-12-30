@@ -10,7 +10,7 @@ The person makes a key at https://loopling.ai/developers/keys, which opens after
 
 `GET /v1/models` needs no key. Take a model whose `available` is true, and a resolution that is true under `availability.resolutions`. `constraints` holds its lengths, ratios, frames and references.
 
-The price is `pricing.usd_payg_per_second` for that resolution times the seconds, rounded up to a cent. An account with volume pricing pays less; a reference video costs more ([how it is billed](https://loopling.ai/developers/docs/models#sec-billing)). Tell the person the settings and the price, ask, and stop until they answer.
+The price is `pricing.usd_payg_per_second` for that resolution times the seconds, rounded up to a cent. A reference video costs more ([how it is billed](https://loopling.ai/developers/docs/models#sec-billing)). Tell the person the settings and the price, ask, and stop until they answer.
 
 ## Make it once
 

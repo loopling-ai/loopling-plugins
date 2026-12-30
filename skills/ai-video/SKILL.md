@@ -1,6 +1,6 @@
 ---
 name: ai-video
-description: Make one AI video clip from a text prompt or a picture, on the person's own loopling account, with models such as Seedance, Kling, HappyWan and MAGI-2. Use when someone asks for text to video or image to video, to generate a video or a clip, or to animate a photo. Gives the exact price and waits for a yes before anything is spent.
+description: Make one AI video clip from a text prompt or a picture, on the person's own loopling account, with models such as Seedance, Kling, HappyWan and MAGI-2.5. Use when someone asks for text to video or image to video, to generate a video or a clip, or to animate a photo. Gives the exact price and waits for a yes before anything is spent.
 license: MIT
 compatibility: Needs a network connection and a loopling account. Uses the remote MCP server at https://loopling.ai/mcp, or loopling's HTTP API with the person's own key.
 ---
