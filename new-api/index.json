@@ -804,11 +804,11 @@
           },
           "changelog": {
             "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/CHANGELOG.md",
-            "sha256": "782ebf6c8363cf76146d3404784a6b66be50fb98b73525118ddccdaa8ba5a573",
+            "sha256": "e92d8dbfaa404f9fb09230c3526613d62df2cacb44926a74dab8711f954b86cf",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/CHANGELOG.zh-CN.md",
-                "sha256": "6079bf6103eb16fa885ddfb5a88d7b5f739adfec29c95a727290844650398ec6"
+                "sha256": "fdb54a72972ef874910b6fcb2e196044f442942ad1349c291e726ef7ae6247ed"
               }
             }
           }
