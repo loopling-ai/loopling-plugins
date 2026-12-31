@@ -44,7 +44,7 @@ Call `clip_models`. Models, lengths, sizes and rates change: take them from its 
 Call `clip_quote` with the settings. Tell the person the price and every setting in `priced_as`, ask, and stop until they answer. Asking for a clip is not yet a yes to its price.
 
 - `enough` is false: give them `add_funds_url` and the amount in `smallest_add_usd`. They pay in their own browser. Then quote again.
-- They change something, or the quote has ended: quote again, and ask again if the price is not the one they said yes to.
+- They change something, or the quote has ended: quote again, and ask again unless the price and every setting in `priced_as` are the ones they said yes to.
 
 ## 4. Make it once
 

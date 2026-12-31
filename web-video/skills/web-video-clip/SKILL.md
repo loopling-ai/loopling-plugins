@@ -40,13 +40,13 @@ Call `clip_models` and take models, lengths, sizes and rates from its answer, ne
 - **Size:** 720p is enough for a background, 1080p for a clip that fills a large screen by itself.
 - **Shape:** the shape of the place. A hero that turns tall on a phone needs the main thing in the middle of the picture.
 - **Prompt:** one shot. What is in it, one slow movement, a still camera or one steady move, the light, the colours of the page. For a loop, ask for a movement that ends about where it began. No text in the picture: text belongs in the HTML.
-- **From a picture:** `first_frame_url`, a direct https link. For a file in the project call `attach` with `for` set to `clip`; it gives a link to upload it to. Ask before you upload a picture that is not public yet.
+- **From a picture:** `first_frame_url`, a direct https link. For a file in the project call `attach` with `for` set to `clip`; it gives a link to upload it to, and the id to send in place of a link. Ask before you upload a picture that is not public yet.
 
 ## 4. Say the price and wait
 
 Call `clip_quote`. Tell the person the price and the settings in `priced_as`, and stop until they answer. Asking for a video is not yet a yes to its price.
 
-If they change something, quote again, and ask again when the price is not the one they said yes to.
+If they change something, quote again, and ask again unless the price and every setting in `priced_as` are the ones they said yes to.
 
 ## 5. Make it once
 

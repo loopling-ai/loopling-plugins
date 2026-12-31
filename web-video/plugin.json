@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "web-video",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds the videos of a website in its source, says which do not play on phones, which are slow and why, repairs the code and makes the files with ffmpeg. Works offline, without an account.",
   "author": {
     "name": "loopling",
