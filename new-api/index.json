@@ -11,8 +11,8 @@
       },
       "website": "https://loopling.ai/developers?src=new-api",
       "description": {
-        "en": "loopling video generation from text, frames or references, on fifteen models",
-        "zh": "loopling 视频生成：文生视频、首尾帧、参考生视频，共十五个模型"
+        "en": "Seedance 2.6, Kling 4.5 and 13 more models: text, image and reference to video",
+        "zh": "Seedance 2.6、可灵 Kling 4.5 等十五个视频模型，文生视频、图生视频、参考生视频"
       },
       "routes": [],
       "protocols": [
@@ -783,8 +783,36 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "versions": [
+        {
+          "version": "1.1.1",
+          "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/plugin.js",
+          "sha256": "970cdfcbc48a31f02149b8bbec52da4fc8b5a100dc14e489488680cc20f2660b",
+          "minApiVersion": 1,
+          "kind": "task",
+          "baseUrl": "https://loopling.ai",
+          "readme": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/README.md",
+            "sha256": "de07ab5919ba30853ba41ca42d0cd91a625bcc1e3e9682cb47f2447a4a35aa0f",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/README.zh-CN.md",
+                "sha256": "b72804796b86701f6ed83b5e0c10bad80fedf159844963b1e4e76a82d669a742"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/CHANGELOG.md",
+            "sha256": "782ebf6c8363cf76146d3404784a6b66be50fb98b73525118ddccdaa8ba5a573",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/CHANGELOG.zh-CN.md",
+                "sha256": "6079bf6103eb16fa885ddfb5a88d7b5f739adfec29c95a727290844650398ec6"
+              }
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "path": "plugins/tasks/samuelxiong630_loopling/1.1.0/plugin.js",
