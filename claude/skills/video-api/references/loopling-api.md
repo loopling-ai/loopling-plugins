@@ -19,7 +19,7 @@ Base `https://loopling.ai/v1` · `Authorization: Bearer lpl_…` · one key for 
 | `constraints.sound_always`, `.max_prompt_chars` | sound cannot be switched off; longest prompt |
 | `pricing.usd_payg_per_second[size]` | dollars a second |
 
-Price of a clip: seconds × rate, **rounded up to the cent**. In floating point 5 × 0.07 × 100 is a hair over 35: round to six places before you round up. A reference **video** changes the rate (`usd_payg_per_second_with_video`) and its own seconds may count too: read https://loopling.ai/developers/docs/models.md before you offer that.
+Price of a clip: seconds × rate, **rounded up to the cent**. In floating point 6 × 0.07 × 100 is a hair over 42: round to six places before you round up. A reference **video** changes the rate (`usd_payg_per_second_with_video`) and its own seconds may count too: read https://loopling.ai/developers/docs/models.md before you offer that.
 
 ## Submit: `POST /video/generations`
 
@@ -38,7 +38,7 @@ Headers: `Content-Type: application/json`, `Idempotency-Key` (1 to 128 of letter
 | `user` | your user's ID as a string, opaque, never an email address. Refusals are counted for each user, so one who keeps being refused does not hold up the others |
 | `seed` | same request and seed, same clip |
 
-Pictures: a public URL of the file itself, or a `file_…` id from `POST /files` (multipart field `file`). JPEG, PNG, WebP and others, 300 to 6,000 pixels a side, width ÷ height from 0.4 to 2.5, 30 MB. A link may be read more than once: let a signed one live for an hour. A product on a plain background goes in as a reference, or the clip opens on that background.
+Pictures: a public URL of the file itself, or a `file_…` id from `POST /files` (multipart field `file`). JPEG, PNG, WebP and others, 300 to 6,000 pixels a side, width ÷ height from 0.4 to 2.5, 20 MB (by link most models take 30). A link may be read more than once: let a signed one live for a day. A product on a plain background goes in as a reference, or the clip opens on that background.
 
 Answer `202`: `id` (`vgen_…`), `status`, `usd_payg_reserved` (the most it can cost), `estimated_seconds`, `deadline_at`, `request`.
 
@@ -58,16 +58,16 @@ Webhook, one for each generation: `{ "type": "video.generation.succeeded" | ".fa
 
 ## When it is refused or fails
 
-Every error: `{ "error": { "type", "code", "message", "param", "request_id", "reason", "retryable", "retry_after_seconds" } }`. Branch on `code` and `reason`; `message` is for the log.
+Every error is `{ "error": { … } }` with `type`, `code`, `message`, `request_id`; where it applies also `param`, `reason`, `retryable`, `retry_after_seconds`. Branch on `code` and `reason`; `message` is for the log.
 
 | Answer to the submit | Means | Then |
 | --- | --- | --- |
-| no answer, `500` | it may be running | same key, later |
+| no answer, `500` | it may be running: reading its pictures can take it three minutes | same key, after four. A repeat that is refused sooner says nothing about it |
 | `429`, `503 rate_limiter_unavailable` | nothing was made | same key, after `Retry-After` |
 | `409 idempotency_conflict` | that key belongs to another body, or to one being taken this second | same body: again in a moment. Another body: a bug of yours |
 | `400`, `401`, `403`, `404`, `413` | wrong request, key or account | fix it. A `400` with `retryable: true` is a picture whose host was slow: same key, in a moment |
 | `402 insufficient_ink`, `402 key_ink_limit_reached` | the account or the key is out of money | tell whoever runs the app; same key after a top-up |
-| `502`, `503 provider_unavailable` | not charged. A failed generation may hold the key by now; or an earlier request under it, whose answer was lost, may still become a clip | same key, after `Retry-After`: the answer is that failure, or that clip. Not if `retryable` is `false` |
+| `502`, `503 provider_unavailable` | not charged. A failed generation may hold the key by now; or an earlier request under it, whose answer was lost, may still become a clip | **new key**, after `Retry-After`, once the last request without an answer is four minutes old. Sooner only the same key: the answer is that failure, that clip or, where nothing holds the key, a clip that starts now. Neither if `retryable` is `false` |
 | `422` | not charged, and refused again as it stands | change it, then a new key |
 | `202` with `status: "failed"` in it | that key was used for one that failed | **new key**, if its `error.retryable` is `true` |
 

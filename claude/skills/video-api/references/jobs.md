@@ -41,22 +41,23 @@ export function clips({ key, sql, save, webhookUrl, api = 'https://loopling.ai/v
     return Math.ceil(Number((duration * pricing.usd_payg_per_second[resolution] * 100).toFixed(6))) / 100
   }
 
-  // The press. `id` is made in the browser when the form opens, so a double press is one row.
+  // The press. `id` is made in the browser: when the form opens, when something in it changes, and after a clip has ended.
+  // So a double press is one row, and a changed text is another one.
   async function ask({ id, userId, request, shownUsd }) {
     const usd = await price(request)
     if (!(usd <= shownUsd)) return { usd } // it went up, or none was shown: show this one and ask again
+    const user = crypto.createHash('sha256').update(String(userId)).digest('hex') // an ID can be an email address, and that stays here
     await sql`insert into clips (id, user_id, request, usd, next_at)
-      values (${id}, ${userId}, ${{ ...request, user: String(userId), webhook_url: webhookUrl }}, ${usd}, ${at(0)}) on conflict (id) do nothing`
-    await submit(id)
+      values (${id}, ${userId}, ${{ ...request, user, webhook_url: webhookUrl }}, ${usd}, ${at(0)}) on conflict (id) do nothing`
+    await submit(id) // behind the answer where the platform can (a queue, waitUntil, after): the service reads the pictures first
     return { id }
   }
 
   async function submit(id) {
-    // The update is the claim: one worker sends. If it dies, the row is free again in a minute.
-    const [row] = await sql`update clips set next_at = ${at(60)} where id = ${id} and state = 'new' and next_at <= ${at(0)} returning *`
+    // The update is the claim: one worker sends. If it dies, or gets no answer, the row rests for four minutes: a request can take three
+    // to read its pictures. After that it is a clip, which the same key finds, or it never will be one.
+    const [row] = await sql`update clips set next_at = ${at(240)} where id = ${id} and state = 'new' and next_at <= ${at(0)} returning *`
     if (!row) return
-    const age = (Date.now() - new Date(row.created_at)) / 1000
-    const later = (seconds) => sql`update clips set next_at = ${at(seconds || Math.min(600, Math.max(5, age)))} where id = ${id} and state = 'new'`
     let res, body
     try {
       res = await call('/video/generations', {
@@ -65,22 +66,20 @@ export function clips({ key, sql, save, webhookUrl, api = 'https://loopling.ai/v
         body: JSON.stringify({ ...row.request, metadata: { clip: row.id, attempt: row.attempt } }),
       })
       body = await res.json()
+      if (res.status === 500) throw new Error('500')
     } catch {
-      return later() // No answer is not a no: it may be rendering. The same key finds it.
+      return // That is not a no: it may be rendering.
     }
     if (res.status === 202) {
       const first = Math.max(5, (body.estimated_seconds ?? 60) / 2)
       await sql`update clips set state = 'waiting', generation_id = ${body.id}, next_at = ${at(first)} where id = ${id} and state = 'new' and attempt = ${row.attempt}`
       return finish(body) // a repeat can be over already
     }
-    const { code } = body.error
     const wait = Number(res.headers.get('retry-after'))
-    const keep = [429, 500].includes(res.status) || (res.status === 402 && wait) || ['idempotency_conflict', 'rate_limiter_unavailable'].includes(code)
-    // A refusal speaks for this request alone; an earlier one under the same key may still become a clip. So the key stays, for an hour.
-    // If a generation that failed holds it, the repeat answers 202 with that failure, and finish() opens the next attempt.
-    const again = (body.error.retryable ?? res.status >= 502) && age < 3600
-    if (keep || again) return later(wait)
-    return fail(row.id, row.attempt, { ...body.error, retryable: false })
+    // Not its turn yet: the same key again. Any other refusal is the last word on this key, because of the four minutes above.
+    const keep = res.status === 429 || (res.status === 402 && wait) || ['idempotency_conflict', 'rate_limiter_unavailable'].includes(body.error.code)
+    if (!keep) return fail(row.id, row.attempt, { retryable: res.status >= 502, retry_after_seconds: wait, ...body.error })
+    await sql`update clips set next_at = ${at(wait || 5)} where id = ${id} and state = 'new' and attempt = ${row.attempt}`
   }
 
   // A generation that has ended, from the webhook, the sweep or a repeat. Twice is the same as once.
@@ -98,9 +97,11 @@ export function clips({ key, sql, save, webhookUrl, api = 'https://loopling.ai/v
   }
 
   // Nothing was paid. A new attempt is a new key; the old one would only answer with the old failure.
-  async function fail(id, attempt, { code, reason, retryable, retry_after_seconds: wait }) {
-    const again = retryable === true && attempt < 3
-    await sql`update clips set state = ${again ? 'new' : 'failed'}, attempt = ${attempt + (again ? 1 : 0)}, next_at = ${at(wait || 0)}, error = ${reason ?? code}
+  async function fail(id, attempt, error) {
+    console.error(id, attempt, error) // message and request_id are for the log
+    const again = error.retryable === true && attempt < 3
+    const why = [error.reason ?? error.code, error.param].filter(Boolean).join(' ')
+    await sql`update clips set state = ${again ? 'new' : 'failed'}, attempt = ${attempt + (again ? 1 : 0)}, next_at = ${at(error.retry_after_seconds || 0)}, error = ${why}
       where id = ${id} and attempt = ${attempt} and state in ('new', 'waiting')`
   }
 
@@ -139,12 +140,13 @@ What holds it together:
 - **The row is there before the request,** with the whole body that will be sent, and the key is made from the row. So a worker that starts again sends the same thing under the same key.
 - **`metadata` carries the row's id.** A webhook that is faster than the `202`, or the only thing that arrives after a lost answer, still finds its row.
 - **Every step takes the row with an `update … where state = …`.** Who gets no row back does nothing. That is what makes a double webhook, two workers and a sweep at the same moment harmless.
-- **A new key only once a generation has failed.** Silence is no failure. Nor is a refusal: while the repeat is turned away, the first request may still be reading its pictures, for up to three minutes, and then become a clip.
+- **After a silence the row rests for four minutes.** The request may still be reading its pictures, for up to three, and then become a clip. After four the same key finds that clip, or there is none.
+- **A new key only after a failure, or a refusal that comes once the row has rested.** A repeat that is turned away sooner says nothing about the request before it, and a new key would then pay for a second clip. So never make the rest shorter, and let no queue try again sooner by itself.
 
 Around it:
 
 - **The webhook route** reads the raw body, checks `signed(…)`, answers `204`, then calls `finish(data)` in the background (a queue, `waitUntil`, `after`). Should the work die, the sweep does it.
-- **The page** asks its own server for the row, every few seconds, and shows `state`, the file or one of three sentences for `error`, only to its owner: the text or the picture cannot be used; it did not work, it cost nothing, try again; it cannot be done right now (the balance, the key or the request: alert whoever runs the app). Where no cron runs every minute, let that same route look after the row when `next_at` has passed.
+- **The page** asks its own server for the row, every few seconds, and shows `state`, the file or one of three sentences for `error`, only to its owner: the text, or this picture, cannot be used (`error` ends with the field, where the service names one); it did not work, it cost nothing, try again; it cannot be done right now (the balance, the key or the request: alert whoever runs the app). Where no cron runs every minute, let that same route look after the row when `next_at` has passed.
 - **A limit for everybody together** is checked where the row is written, in one transaction under a lock: what was spent and is being held today plus this clip, or no row. Two presses at the same moment otherwise both get through. A spending limit on the API key stands behind it.
 
 To test it, give `clips` another `api` address or replace `fetch`, and go through the list at the top. None of it needs a key.

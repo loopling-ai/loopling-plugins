@@ -2,7 +2,7 @@
   "name": "loopling-video",
   "displayName": "loopling: AI video scripts, prompts and API",
   "version": "1.0.0",
-  "description": "Writes short drama and microdrama episodes, TikTok and UGC ads, product video scripts, storyboards and shot lists that AI video models can film. Also writes prompts for Seedance, Kling and others, puts an AI video API into your app, and moves code to a Sora API replacement. It makes no video itself.",
+  "description": "Writes short drama and microdrama episodes. Also writes prompts for Seedance, Kling and others, puts an AI video API into your app, and moves code to a Sora API replacement. It makes no video itself.",
   "author": {
     "name": "loopling",
     "url": "https://loopling.ai"
@@ -20,12 +20,6 @@
     "microdrama",
     "vertical-series",
     "episode-script",
-    "video-ad",
-    "tiktok-ad",
-    "ugc-ad",
-    "product-video",
-    "storyboard",
-    "shot-list",
     "video-prompt",
     "seedance",
     "kling",
