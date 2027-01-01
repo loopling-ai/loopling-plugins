@@ -19,7 +19,7 @@ RESOLUTION_ORDER = ("480p", "720p", "1080p", "2k", "4k")
 RATIO_ORDER = ("16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9")
 
 # Limits the list does not carry. https://loopling.ai/developers/docs/create-video-generation states them.
-PROMPT_ALWAYS = {"pixverse-v7", "omni-1.2-flash", "magi-2.5", "magi-2", "kling-4.5", "kling-4.0", "happywan", "muse-video-2"}
+PROMPT_ALWAYS = {"pixverse-v7", "omni-1.2-flash", "magi-2.5", "magi-2", "kling-4.5", "kling-4.0", "happywan", "wan-3.0", "muse-video-2"}
 BOTH_FRAMES_MAX_SECONDS = {"omni-1.2-flash": 10}
 FRAME_PIXELS = (300, 6000)
 FRAME_SHAPE = (0.4, 2.5)
