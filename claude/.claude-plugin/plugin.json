@@ -1,0 +1,31 @@
+{
+  "name": "loopling-video",
+  "displayName": "loopling: AI video scripts, prompts and API",
+  "version": "1.0.0",
+  "description": "Writes short drama and microdrama episodes. Also writes prompts for Seedance, Kling and others, puts an AI video API into your app, and moves code to a Sora API replacement. It makes no video itself.",
+  "author": {
+    "name": "loopling",
+    "url": "https://loopling.ai"
+  },
+  "homepage": "https://loopling.ai",
+  "documentationUrl": "https://loopling.ai/developers/docs",
+  "supportUrl": "https://github.com/loopling-ai/loopling-plugins/issues",
+  "privacyPolicyUrl": "https://loopling.ai/legal/privacy",
+  "termsOfServiceUrl": "https://loopling.ai/legal/terms",
+  "repository": "https://github.com/loopling-ai/loopling-plugins",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "keywords": [
+    "short-drama",
+    "microdrama",
+    "vertical-series",
+    "episode-script",
+    "video-prompt",
+    "seedance",
+    "kling",
+    "ai-video-api",
+    "text-to-video",
+    "image-to-video",
+    "sora-api"
+  ]
+}
