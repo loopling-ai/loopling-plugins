@@ -33,6 +33,7 @@ With no default video model set, OhMyGame uses the first one it lists, and it li
 | `kling-4.0` | 720p, 1080p | 4–30 | first, last | 10 |
 | `seedance-2.0-mini` | 480p, 720p | 4–15 | first, last | 9 |
 | `happywan` | 480p, 720p, 1080p | 2–45 | first, last | 50 |
+| `wan-3.0` | 720p, 1080p | 4–15 | first, last | 10 |
 | `magi-2.5` | 1080p | 4–30 | – | 50 |
 | `magi-2` | 1080p | 4–30 | – | 10 |
 | `seedance-2.5-flash` | 480p, 720p | 4–30 | first, last | 10 |
@@ -40,7 +41,7 @@ With no default video model set, OhMyGame uses the first one it lists, and it li
 | `seedance-2.0` | 480p, 720p, 1080p, 4K | 4–15 | first, last | 9 |
 | `seedance-2.0-fast` | 480p, 720p | 4–15 | first, last | 9 |
 
-The list is the one `GET https://loopling.ai/v1/models` gave on 2026-12-29. Reference video and audio, edits and extensions are not in the plugin yet.
+The list is the one `GET https://loopling.ai/v1/models` gave on 2027-01-01. Reference video and audio, edits and extensions are not in the plugin yet.
 
 ## When something goes wrong
 

@@ -1,7 +1,7 @@
 {
   "name": "loopling",
   "displayName": "loopling",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "0.0.0-beta.6.2",
   "description": {"en": "Videos from a prompt, first and last frames or reference pictures, with the video models on loopling, on your loopling account", "zh-CN": "用 loopling 上的视频模型，以文字、首尾帧或参考图生成视频，使用你的 loopling 账号"},
   "try": [{"en": "Make a 5-second trailer shot of the ship landing on the ice planet.", "zh-CN": "做一段 5 秒的预告镜头：飞船降落在冰封星球上。"}],
