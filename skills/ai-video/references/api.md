@@ -53,7 +53,8 @@ if not os.environ.get("LOOPLING_API_KEY"):
     sys.exit("LOOPLING_API_KEY is not set. Ask the person to set it here themselves.")
 
 note = pathlib.Path(NAME + ".json")
-job = json.loads(note.read_text()) if note.exists() else {"once": str(uuid.uuid4()), "body": BODY}
+unsettled = note.exists()  # an earlier run sent it and never got its answer
+job = json.loads(note.read_text()) if unsettled else {"once": str(uuid.uuid4()), "body": BODY}
 if job["body"] != BODY:
     sys.exit(f"{note} belongs to another clip. Take a new NAME.")
 note.write_text(json.dumps(job))  # before the first send, so a second run sends the same Idempotency-Key
@@ -64,12 +65,16 @@ while "id" not in job:
     if status == 202:
         job["id"] = answer["id"]
         note.write_text(json.dumps(job))
-    elif status not in (0, 409, 429, 500):
-        sys.exit(f"Refused, nothing charged: {status} {json.dumps(answer)}")
-    elif time.time() > stop:
-        sys.exit(f"No clear answer yet, last {status} {json.dumps(answer)}. Run this again.")
-    else:
+    elif status in (0, 409, 429, 500):
+        unsettled = unsettled or status != 429  # that send may still become the clip
+        if time.time() > stop:
+            sys.exit(f"No clear answer yet, last {status} {json.dumps(answer)}. Run this again.")
         time.sleep(wait)
+    elif unsettled:  # refusing this send says nothing about the one before it
+        sys.exit(f"An earlier send may still become the clip. This one: {status} {json.dumps(answer)}. Run this again in a few minutes.")
+    else:
+        note.unlink()
+        sys.exit(f"Refused, nothing charged: {status} {json.dumps(answer)}")
 
 while True:
     status, clip, wait = call(f"{CLIPS}/{job['id']}")
@@ -90,13 +95,13 @@ print(f"{NAME}.mp4, {clip['video'].get('duration_seconds')} s, ${clip['usd_payg_
 
 | Answer to the submit | What it means | What to do |
 | --- | --- | --- |
-| None, `409` or `500` | Not final: the clip may have been accepted | Send the same body under the same `Idempotency-Key`. It answers with that clip and never starts a second |
+| None, `409` or `500` | Not final: the clip may still be accepted, minutes later too | Send the same body under the same `Idempotency-Key` until it answers `202`: with that clip, never a second. What a repeat is refused for says nothing about the first send |
 | `429` | Too many at once | Wait `Retry-After`, then the same again |
 | `402` | The balance does not cover it | Give the person `top_up_url`, or what `message` says. Then the same again |
 | Another `4xx` | Refused; `message` and `param` say why | Change that. Ask again if the price or a setting they said yes to changed |
-| `502`, `503` | Not made this time | Unless `retryable` is false, wait `Retry-After` and try again under a new `NAME` |
+| `502`, `503` | Not made this time | Unless `retryable` is false, wait `Retry-After`, then the same again |
 
-A refused or failed clip is not charged. To change anything, or to try again after a `422`, a `502`, a `503` or a `failed` clip, take a new `NAME`: the old key stays with the old request.
+A refused or failed clip is not charged. Take a new `NAME` to change anything, or to try again after a `failed` clip: the old key stays with the old request.
 
 ## Pictures and results
 

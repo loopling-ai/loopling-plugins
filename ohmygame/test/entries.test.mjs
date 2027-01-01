@@ -153,17 +153,31 @@ test("no clear answer to a submit: the same body goes again with the same key, i
   assert.equal(lost.failed, "Couldn't reach loopling.ai (directly): socket hang up. The video may have been started: run the same request again to pick it up without paying twice.");
   assert.equal((await kept(lost.data)).length, 1);
 
-  // A limit met on the way says nothing about the one sent before.
-  const limited = await make({ images: ["a.png"] }, (url) => (url === JOBS ? refusal(429, "rate_limit_error", "rate_limited", "Too many requests.") : undefined), { data: lost.data });
-  assert.match(limited.failed, /may have been started/);
+  // A refusal met on the way says nothing about the one sent before.
+  const refused = [];
+  for (const status of [401, 402, 422, 429, 503]) {
+    const made = await make({ images: ["a.png"] }, (url) => (url === JOBS ? refusal(status, "api_error", "no", "Not now.") : undefined), { data: lost.data });
+    assert.match(made.failed, /^loopling: Not now\. .*may have been started/);
+    assert.equal(made.submits.length, 1);
+    refused.push(...made.submits);
+  }
 
   const again = await make({ images: ["a.png"] }, undefined, { data: lost.data });
   assert.equal(again.failed, undefined);
   assert.equal(again.to(`${API}/files`, "POST").length, 0);
-  const sent = [...lost.submits, ...limited.submits, ...again.submits];
+  const sent = [...lost.submits, ...refused, ...again.submits];
   assert.equal(new Set(sent.map((request) => request.headers.get("idempotency-key"))).size, 1);
   assert.equal(new Set(sent.map((request) => request.init.body)).size, 1);
   assert.deepEqual(await kept(lost.data), []);
+});
+
+test("a repeat that is turned down in the same run keeps the key too", async () => {
+  const lost = await make({}, (url, init, sent) => (url === JOBS ? (sent.filter((request) => request.url === JOBS).length === 1 ? gateway() : refusal(503, "provider_error", "provider_unavailable", "Busy.")) : undefined));
+  assert.equal(lost.submits.length, 2);
+  assert.equal(lost.failed, "loopling: Busy. The video may have been started: run the same request again to pick it up without paying twice.");
+  const again = await make({}, undefined, { data: lost.data });
+  assert.equal(again.failed, undefined);
+  assert.equal(new Set([...lost.submits, ...again.submits].map((request) => request.headers.get("idempotency-key"))).size, 1);
 });
 
 test("the key is kept before the job is sent", async () => {

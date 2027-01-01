@@ -47,7 +47,7 @@ The list is the one `GET https://loopling.ai/v1/models` gave on 2027-01-01. Refe
 
 - **loopling turns a request down** (a wrong setting, no balance, too many at once): final and not charged. You see loopling's own message.
 - **A video fails or is cancelled**: final and not charged.
-- **No clear answer to a submit** (a lost connection, a gateway's error page, HTTP 409 or 500): the plugin sends the same request again with the same `Idempotency-Key`, which can't start a second video. If there is still no answer, run the same request again within 7 days and it is picked up: until a video is saved, its request stays in a small file in the plugin's data folder.
+- **No clear answer to a submit** (a lost connection, a gateway's error page, HTTP 409 or 500): the plugin sends the same request again with the same `Idempotency-Key`, which can't start a second video. If there is still no answer, or loopling turns a repeat down, run the same request again within 7 days and it is picked up: until a video is saved, its request stays in a small file in the plugin's data folder.
 - **OhMyGame closes, or the download fails**: run the same request again within 7 days. It goes on with the video you already paid for.
 - **You stop a run**: a video still in loopling's queue is cancelled and not charged. One already being made can't be stopped and is charged; the same request picks it up.
 

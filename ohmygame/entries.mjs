@@ -141,11 +141,10 @@ async function submit(host, receipt, sentBefore) {
       return made;
     } catch (cause) {
       if (host.signal.aborted) throw cause;
-      // Turned down before it looked at the key: that says nothing about a job sent earlier.
-      const early = [401, 403, 429].includes(cause.status);
       const open = cause.status === undefined || cause.status === 409 || cause.status === 500;
-      if (!open && !(early && (sentBefore || tries > 1))) throw ended(cause);
-      if (early || tries === SUBMIT_TRIES) throw new Error(`${sentence(cause.message)} The video may have been started: run the same request again to pick it up without paying twice.`);
+      // Turning this send down says nothing about an earlier one, which may still become the job.
+      if (!open && !sentBefore && tries === 1) throw ended(cause);
+      if (!open || tries === SUBMIT_TRIES) throw new Error(`${sentence(cause.message)} The video may have been started: run the same request again to pick it up without paying twice.`);
       await wait(POLL_MS, host.signal);
     }
   }
