@@ -16,6 +16,6 @@ If your gateway cannot reach that market, add this repository as a source:
 
 2. Save, choose loopling in the same menu, and press Install.
 
-Every request field: [English](plugins/tasks/samuelxiong630_loopling/1.1.1/README.md), [中文](plugins/tasks/samuelxiong630_loopling/1.1.1/README.zh-CN.md).
+Every request field: [English](plugins/tasks/samuelxiong630_loopling/1.1.2/README.md), [中文](plugins/tasks/samuelxiong630_loopling/1.1.2/README.zh-CN.md).
 
 Tested with New API v1.0.0-rc.53.

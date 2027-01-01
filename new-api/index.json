@@ -11,8 +11,8 @@
       },
       "website": "https://loopling.ai/developers?src=new-api",
       "description": {
-        "en": "Seedance 2.6, Kling 4.5 and 13 more models: text, image and reference to video",
-        "zh": "Seedance 2.6、可灵 Kling 4.5 等十五个视频模型，文生视频、图生视频、参考生视频"
+        "en": "Seedance 2.6, Kling 4.5 and 14 more models: text, image and reference to video",
+        "zh": "Seedance 2.6、可灵 Kling 4.5 等十六个视频模型，文生视频、图生视频、参考生视频"
       },
       "routes": [],
       "protocols": [
@@ -594,6 +594,54 @@
         },
         {
           "models": [
+            "wan-3.0"
+          ],
+          "schema": {
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Video generation unit price",
+                "zh": "视频生成单价"
+              }
+            },
+            "resolution": {
+              "enum": [
+                "720p",
+                "1080p"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "720p"
+              }
+            },
+            {
+              "label": "720p · 5s + 5s reference video",
+              "facts": {
+                "seconds": 10,
+                "resolution": "720p"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "seconds": 5,
+                "resolution": "1080p"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
             "pixverse-v7"
           ],
           "schema": {
@@ -769,6 +817,7 @@
         "seedance-2.5",
         "seedance-2.5-flash",
         "happywan",
+        "wan-3.0",
         "magi-2.5",
         "magi-2",
         "kling-4.5",
@@ -783,8 +832,36 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": [
+        {
+          "version": "1.1.2",
+          "path": "plugins/tasks/samuelxiong630_loopling/1.1.2/plugin.js",
+          "sha256": "9c11faf7d75ede5f4d64b0f88ad3ef24a09139573b21b62816bb21ec17d71052",
+          "minApiVersion": 1,
+          "kind": "task",
+          "baseUrl": "https://loopling.ai",
+          "readme": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.1.2/README.md",
+            "sha256": "432618d3c51ea4cb0fb714f50fd0c020915e849cc8732133c4de6497466fe824",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.1.2/README.zh-CN.md",
+                "sha256": "a464ad8c2f34d496e97604348c4f0240bd3599e1812203beb260cd3bbff1c9f2"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/samuelxiong630_loopling/1.1.2/CHANGELOG.md",
+            "sha256": "347761e4516f3d14f17b21c3530f75d9c5241a71b60ec5aabaeb51bd69b133a8",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/samuelxiong630_loopling/1.1.2/CHANGELOG.zh-CN.md",
+                "sha256": "b096fbe5f6115f59b6a5d0e6b7a6097a33aafef98cbbff69753f220c17f07faa"
+              }
+            }
+          }
+        },
         {
           "version": "1.1.1",
           "path": "plugins/tasks/samuelxiong630_loopling/1.1.1/plugin.js",
