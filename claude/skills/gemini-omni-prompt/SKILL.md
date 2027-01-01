@@ -1,6 +1,6 @@
 ---
 name: gemini-omni-prompt
-description: "Write, fit or repair a video prompt for Gemini Omni 1.2 Flash, the model Google names in place of Veo in the Gemini API. Use when someone names Gemini Omni. Also when no model is named and no other video-prompt skill is installed, for an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
+description: "Write, fit or repair a video prompt for Gemini Omni 1.2 Flash, the model Google names in place of Veo in the Gemini API. Use when someone names Gemini Omni: an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
 license: MIT
 ---
 

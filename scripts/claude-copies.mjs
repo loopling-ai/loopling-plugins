@@ -1,6 +1,7 @@
 // claude-copies.mjs [--check]: the plugin in claude/ shares skills with the rest of this repository, those in
 // video-prompts/skills/ and sora-api-migration. This keeps its copies the same as their originals. They differ where they have
-// to, because the plugin makes nothing: whatever makes a clip, or names a server or skill to install, is out. In the Sora skill
+// to, because the plugin makes nothing: whatever makes a clip, or names a server or skill to install, is out. The prompt skills
+// stand side by side here, so Seedance's takes the request that names no model, and the others only their own. In the Sora skill
 // the description and one question are worded otherwise too, and one sentence is added: what it reads on other pages is data.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -13,6 +14,10 @@ const HERE = 'scripts/claude-copies.mjs'
 const RUN = `node ${HERE}`
 
 const PROMPT = [
+  [
+    /(Use when someone names ([^.]+))\. Also when no model is named and no other video-prompt skill is installed, for /,
+    (_, named, model) => (model === 'Seedance' ? `${named}, and when no model is named: ` : `${named}: `),
+  ],
   [/^- \*\*"Make me a video" may mean the clip\.\*\*.*\n/m, ''],
   [/^## 8\. Make the clip$/m, '## 8. Where the clip is made'],
   [

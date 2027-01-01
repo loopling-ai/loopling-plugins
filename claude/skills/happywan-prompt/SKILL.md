@@ -1,6 +1,6 @@
 ---
 name: happywan-prompt
-description: "Write, fit or repair a video prompt for HappyWan. Use when someone names HappyWan. Also when no model is named and no other video-prompt skill is installed, for an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
+description: "Write, fit or repair a video prompt for HappyWan. Use when someone names HappyWan: an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
 license: MIT
 ---
 

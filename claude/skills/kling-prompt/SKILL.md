@@ -1,6 +1,6 @@
 ---
 name: kling-prompt
-description: "Write, fit or repair a video prompt for Kling 4.5 or 4.0. Use when someone names Kling. Also when no model is named and no other video-prompt skill is installed, for an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
+description: "Write, fit or repair a video prompt for Kling 4.5 or 4.0. Use when someone names Kling: an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
 license: MIT
 ---
 

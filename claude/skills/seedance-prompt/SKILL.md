@@ -1,6 +1,6 @@
 ---
 name: seedance-prompt
-description: "Write, fit or repair a video prompt for Seedance 2.6, 2.6 Flash, 2.5 or 2.5 Flash. Use when someone names Seedance. Also when no model is named and no other video-prompt skill is installed, for an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
+description: "Write, fit or repair a video prompt for Seedance 2.6, 2.6 Flash, 2.5 or 2.5 Flash. Use when someone names Seedance, and when no model is named: an idea, a script or a photo to turn into an AI video, or a clip that did not do what its prompt said. Covers text, image and reference to video."
 license: MIT
 ---
 
