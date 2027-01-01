@@ -24,7 +24,7 @@ You hear the exact price first. When you do not name loopling, Hermes keeps to i
 ## What it costs, what it sends
 
 - Clips, images and films are paid from your loopling balance. A clip or an image costs at most the quoted price, and only if it is made.
-- What the assistant writes to the tools goes to `loopling.ai`: prompts, scripts, settings, and the pictures and files you choose. What a clip, an image or a film needs goes on to loopling's AI providers, under their own terms; some may keep it or use it to improve their services. See the [privacy policy](https://loopling.ai/legal/privacy).
+- What the assistant writes to the tools goes to `loopling.ai`: prompts, scripts, settings, and the pictures and files you choose. What a clip, an image or a film needs goes on to the AI providers loopling works with. loopling itself never trains AI on it or sells it; the [privacy policy](https://loopling.ai/legal/privacy) covers the rest.
 - The tools live on loopling's server and can change without a new version of this package. [What each one does](../mcp/README.md).
 
 Something is wrong? [Open an issue](https://github.com/loopling-ai/loopling-plugins/issues) with the message you saw. Never paste a key.

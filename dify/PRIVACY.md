@@ -19,7 +19,7 @@ The plugin sends nothing else: no Dify user, conversation, app or workflow data,
 
 ## Who receives it
 
-loopling receives the requests. To make a clip, loopling passes the prompt and pictures to the AI video-generation providers it works with, as its privacy policy describes; some of them may keep what they are sent, or use it to improve their services, under their own terms.
+loopling receives the requests, and passes the prompt and pictures on to the AI providers it works with to make the clip. loopling itself never trains AI on them or sells them. Its privacy policy covers the rest: https://loopling.ai/legal/privacy
 
 ## How long it is kept
 
@@ -29,7 +29,7 @@ loopling receives the requests. To make a clip, loopling passes the prompt and p
 - **Request records**, including prompts and settings, stay with your account as the record of what you were billed.
 - **Request logs**, which can include short excerpts of what was sent, are kept as long as loopling needs them to run, protect and fix its service.
 
-loopling mainly stores your account and work in Japan, and processes it in other countries too, including the US, Singapore and China. Some video-generation providers operate in China; what is sent to them to make a clip, such as prompts and pictures, can be processed and kept there for a time under their own terms.
+loopling mainly stores your account and work in Japan. Where else it can be processed is in the privacy policy.
 
 ## Your data
 
