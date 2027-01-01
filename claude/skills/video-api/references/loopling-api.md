@@ -35,7 +35,7 @@ Headers: `Content-Type: application/json`, `Idempotency-Key` (1 to 128 of letter
 | `reference_image_urls`, `reference_video_urls`, `reference_audio_urls` | what is in them turns up in a new scene. Named in the prompt by number: "the shoe in image 1". **Frames or references, never both** |
 | `webhook_url` | `https`, public host, no credentials |
 | `metadata` | your own JSON, up to 4 KiB, comes back in `request.metadata` |
-| `user` | your user's ID, opaque. Refusals are counted for each user, so one who keeps being refused does not hold up the others |
+| `user` | your user's ID as a string, opaque, never an email address. Refusals are counted for each user, so one who keeps being refused does not hold up the others |
 | `seed` | same request and seed, same clip |
 
 Pictures: a public URL of the file itself, or a `file_…` id from `POST /files` (multipart field `file`). JPEG, PNG, WebP and others, 300 to 6,000 pixels a side, width ÷ height from 0.4 to 2.5, 30 MB. A link may be read more than once: let a signed one live for an hour. A product on a plain background goes in as a reference, or the clip opens on that background.
@@ -65,10 +65,11 @@ Every error: `{ "error": { "type", "code", "message", "param", "request_id", "re
 | no answer, `500` | it may be running | same key, later |
 | `429`, `503 rate_limiter_unavailable` | nothing was made | same key, after `Retry-After` |
 | `409 idempotency_conflict` | that key belongs to another body, or to one being taken this second | same body: again in a moment. Another body: a bug of yours |
-| `400`, `401`, `403`, `404`, `413` | wrong request, key or account | fix it |
+| `400`, `401`, `403`, `404`, `413` | wrong request, key or account | fix it. A `400` with `retryable: true` is a picture whose host was slow: same key, in a moment |
 | `402 insufficient_ink`, `402 key_ink_limit_reached` | the account or the key is out of money | tell whoever runs the app; same key after a top-up |
-| `422`, `502`, `503 provider_unavailable` | not charged, but a failed generation already holds the key | **new key**, and only if `retryable` is not `false` |
-| `202` with `status: "failed"` in it | that key was used for one that failed | new key |
+| `502`, `503 provider_unavailable` | not charged. A failed generation may hold the key by now; or an earlier request under it, whose answer was lost, may still become a clip | same key, after `Retry-After`: the answer is that failure, or that clip. Not if `retryable` is `false` |
+| `422` | not charged, and refused again as it stands | change it, then a new key |
+| `202` with `status: "failed"` in it | that key was used for one that failed | **new key**, if its `error.retryable` is `true` |
 
 A failed generation is never charged. `error.reason` says what to do:
 

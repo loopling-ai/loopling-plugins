@@ -1,6 +1,6 @@
 # The job, in code
 
-A worked example in JavaScript and Postgres. It was run against a stand-in of the API: a double press, two workers, a lost answer, 429, 500, 502, 503, 422, 402, clips that fail once and three times, a webhook that comes twice and one that never comes, a disk that fails. Each time one payment or none, and one file. Carry it over to their language, database and storage; keep the order of the steps and the conditions in each `update`.
+A worked example in JavaScript and Postgres. It was run against a stand-in of the API: a double press, two workers, a worker that dies at any step, a lost answer, a refusal after a lost answer, 429, 500, 502, 503, 422, 402, clips that fail once and three times, a webhook that comes twice and one that never comes, a disk that fails. Each time one payment or none, and one file. Carry it over to their language, database and storage; keep the order of the steps and the conditions in each `update`.
 
 ```sql
 create table clips (
@@ -44,8 +44,9 @@ export function clips({ key, sql, save, webhookUrl, api = 'https://loopling.ai/v
   // The press. `id` is made in the browser when the form opens, so a double press is one row.
   async function ask({ id, userId, request, shownUsd }) {
     const usd = await price(request)
-    if (usd > shownUsd) return { usd } // it went up: show the new price and ask again
-    await sql`insert into clips (id, user_id, request, usd) values (${id}, ${userId}, ${{ ...request, webhook_url: webhookUrl }}, ${usd}) on conflict (id) do nothing`
+    if (!(usd <= shownUsd)) return { usd } // it went up, or none was shown: show this one and ask again
+    await sql`insert into clips (id, user_id, request, usd, next_at)
+      values (${id}, ${userId}, ${{ ...request, user: String(userId), webhook_url: webhookUrl }}, ${usd}, ${at(0)}) on conflict (id) do nothing`
     await submit(id)
     return { id }
   }
@@ -69,14 +70,17 @@ export function clips({ key, sql, save, webhookUrl, api = 'https://loopling.ai/v
     }
     if (res.status === 202) {
       const first = Math.max(5, (body.estimated_seconds ?? 60) / 2)
-      await sql`update clips set state = 'waiting', generation_id = ${body.id}, next_at = ${at(first)} where id = ${id} and state = 'new'`
+      await sql`update clips set state = 'waiting', generation_id = ${body.id}, next_at = ${at(first)} where id = ${id} and state = 'new' and attempt = ${row.attempt}`
       return finish(body) // a repeat can be over already
     }
     const { code } = body.error
     const wait = Number(res.headers.get('retry-after'))
     const keep = [429, 500].includes(res.status) || (res.status === 402 && wait) || ['idempotency_conflict', 'rate_limiter_unavailable'].includes(code)
-    if (keep) return later(wait)
-    return fail(row.id, row.attempt, { retryable: res.status >= 502, retry_after_seconds: wait, ...body.error })
+    // A refusal speaks for this request alone; an earlier one under the same key may still become a clip. So the key stays, for an hour.
+    // If a generation that failed holds it, the repeat answers 202 with that failure, and finish() opens the next attempt.
+    const again = (body.error.retryable ?? res.status >= 502) && age < 3600
+    if (keep || again) return later(wait)
+    return fail(row.id, row.attempt, { ...body.error, retryable: false })
   }
 
   // A generation that has ended, from the webhook, the sweep or a repeat. Twice is the same as once.
@@ -117,10 +121,11 @@ export function clips({ key, sql, save, webhookUrl, api = 'https://loopling.ai/v
   return { price, ask, submit, finish, sweep }
 }
 
-// raw: the body exactly as it came in, before any JSON parser.
+// raw: the body exactly as it came in, before any JSON parser. headers: a plain object; from a Headers object, Object.fromEntries(request.headers).
 export function signed(raw, headers, secret) {
   const id = headers['webhook-id'], time = headers['webhook-timestamp']
   const key = Buffer.from(secret.slice('whsec_'.length), 'base64')
+  if (!key.length) return false // a setting left empty: anybody could sign with that
   const want = crypto.createHmac('sha256', key).update(`${id}.${time}.${raw}`).digest()
   return Math.abs(Date.now() / 1000 - Number(time)) <= 300 && String(headers['webhook-signature']).split(' ').some((one) => {
     const got = Buffer.from(one.split(',')[1] ?? '', 'base64')
@@ -134,7 +139,7 @@ What holds it together:
 - **The row is there before the request,** with the whole body that will be sent, and the key is made from the row. So a worker that starts again sends the same thing under the same key.
 - **`metadata` carries the row's id.** A webhook that is faster than the `202`, or the only thing that arrives after a lost answer, still finds its row.
 - **Every step takes the row with an `update … where state = …`.** Who gets no row back does nothing. That is what makes a double webhook, two workers and a sweep at the same moment harmless.
-- **A new attempt only after an answer that says nothing was paid.** Silence is never such an answer.
+- **A new key only once a generation has failed.** Silence is no failure. Nor is a refusal: while the repeat is turned away, the first request may still be reading its pictures, for up to three minutes, and then become a clip.
 
 Around it:
 
