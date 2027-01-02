@@ -1,6 +1,6 @@
 {
   "name": "loopling",
-  "description": "AI video generation on your own loopling account. Also web-video, sora-api-migration and video-prompts, which need no account.",
+  "description": "AI video generation on your own loopling account. Also web-video, sora-api-migration, video-prompts and loopling-video, which need no account.",
   "owner": {
     "name": "loopling",
     "url": "https://loopling.ai"
@@ -28,6 +28,12 @@
       "name": "video-prompts",
       "source": "./video-prompts",
       "description": "Prompt skills for AI video models: writes, fits and repairs prompts for Seedance, Kling, Gemini Omni, MAGI-2 and HappyWan, one skill a model.",
+      "category": "media"
+    },
+    {
+      "name": "loopling-video",
+      "source": "./claude",
+      "description": "Writes and repairs short drama episodes, and writes AI video into your app. It also holds the skills of video-prompts and sora-api-migration. It makes no video itself.",
       "category": "media"
     }
   ]
